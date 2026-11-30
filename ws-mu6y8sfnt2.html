@@ -112,22 +112,37 @@ section{scroll-margin-top:48px}
 
 /* 커리큘럼 */
 .wide{width:calc(100% + 48px);margin:30px -24px 0;aspect-ratio:3/2;object-fit:cover;object-position:50% 45%}
-.cls{margin-top:12px;text-align:left}
-.cl{padding:28px 0;border-bottom:1px solid var(--line)}
-.cl:last-child{border-bottom:0}
-.cl .no{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.04em}
-.cl .no::after{content:"";flex:1;height:1px;background:#D7DFFF}
-.cl h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-.cl .say{font-size:17px;font-weight:700;line-height:1.5;margin-top:14px;padding-left:14px;border-left:3px solid var(--blue);color:var(--ink)}
-.cl .p{font-size:15px;margin-top:12px}
+.cls{margin-top:30px;text-align:left}
+.cl{position:relative;display:flex;gap:14px;padding-bottom:36px}
+.cl:last-child{padding-bottom:4px}
+.cl .rail{flex:none;width:36px;display:flex;flex-direction:column;align-items:center}
+.cl .rail b{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 6px #EEF2FF}
+.cl .rail i{flex:1;width:2px;margin-top:12px;background:linear-gradient(#C9D4FF,#E6ECFF)}
+.cl:last-child .rail i{display:none}
+.cl .bd{flex:1;min-width:0;padding-top:2px}
+.cl .no{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.06em}
+.cl h3{font-size:23px;font-weight:800;letter-spacing:-.03em;margin-top:2px;line-height:1.3}
+.cl .say{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--blue-t);font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+.cl .learn{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:7px}
+.cl .learn li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.cl .learn li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--blue);margin-top:8px}
+.cl .p{font-size:14.5px;margin-top:12px;line-height:1.7}
+.cl .more{margin-top:14px;border-top:1px solid var(--line)}
+.cl .more summary{list-style:none;display:flex;align-items:center;gap:6px;padding:12px 0 2px;font-size:14px;font-weight:700;color:var(--ink3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cl .more summary::-webkit-details-marker{display:none}
+.cl .more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.cl .more[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.cl .more[open] summary .o{display:none}
+.cl .more:not([open]) summary .c{display:none}
+.cl .soap{margin-top:14px}
 
 /* 사례 */
 .cases{background:var(--gap)}
 .case{margin-top:16px;background:#fff;border-radius:16px;overflow:hidden;text-align:left}
 .case:first-of-type{margin-top:30px}
 .case .shots{display:flex;flex-direction:column;gap:6px;padding:10px;background:#F7F8FA;border-bottom:1px solid var(--line)}
-.case .shots.two{flex-direction:row;align-items:flex-start}
-.case .shots.two img{flex:1;min-width:0}
+.case .shots.two{flex-direction:row;align-items:flex-start;gap:8px}
+.case .shots.two img{flex:1;min-width:0;width:0;height:auto}
 .case .shots img{width:100%;border-radius:8px}
 .case .slot{aspect-ratio:2/1;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#F7F8FA 0 12px,#F1F2F5 12px 24px);color:var(--ink3);font-size:13px;font-weight:600;text-align:center;padding:20px;border-bottom:1px solid var(--line)}
 .case .tx{padding:18px 18px 20px}
@@ -184,7 +199,11 @@ section{scroll-margin-top:48px}
 .tbl .pr .arr{color:var(--ink3);font-weight:500;margin-right:6px}
 .welcome{margin-top:24px;padding:16px;border-radius:12px;background:var(--gap);font-size:14.5px;color:var(--ink2)}
 .foot{padding:28px 24px 34px;text-align:center;font-size:12px;color:var(--ink3);border-top:10px solid var(--gap)}
-.foot b{color:var(--ink2);letter-spacing:.06em}
+.foot{display:flex;align-items:center;justify-content:center;gap:12px}
+.foot span{display:inline-flex;align-items:center;gap:7px}
+.foot b{color:var(--ink);font-size:14px;font-weight:800;letter-spacing:.14em}
+.foot img{height:13px;width:auto}
+.foot .dot{width:1px;height:12px;background:#D5D9E0}
 
 /* ---------- 플로팅 CTA ---------- */
 .cta{position:fixed;left:0;right:0;bottom:0;z-index:50;pointer-events:none}
@@ -197,6 +216,52 @@ section{scroll-margin-top:48px}
 .cta a:active{transform:scale(.98);background:var(--blue-d)}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--sab));transform:translate(-50%,10px);background:rgba(17,19,24,.9);color:#fff;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:60;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 리포트 반영(11-30) ---------- */
+.pain{background:var(--navy);color:#fff}
+.pain .eyebrow{color:#8FA6FF}
+.pain .quote{white-space:nowrap;font-size:min(32px,8.4vw);font-weight:800;letter-spacing:-.03em;line-height:1.35;margin-top:14px}
+.pain .p{color:rgba(255,255,255,.72)}
+.pain .call{margin-top:28px;padding:22px 20px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:17px;font-weight:700;line-height:1.55;text-wrap:balance}
+.pain .call b{color:#8FA6FF}
+.diag{margin-top:28px;text-align:left;border-top:2px solid var(--ink)}
+.diag label{display:flex;gap:14px;align-items:flex-start;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.diag input{position:absolute;opacity:0;pointer-events:none}
+.diag .bx{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid #C9CED8;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.diag .bx svg{width:14px;height:14px;opacity:0}
+.diag input:checked+.bx{background:var(--blue);border-color:var(--blue)}
+.diag input:checked+.bx svg{opacity:1}
+.diag .tx{flex:1}
+.diag .ax{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:var(--blue)}
+.diag .ax i{font-style:normal;font-size:12px;font-weight:700;color:var(--ink3)}
+.diag .qq{display:block;font-size:16px;font-weight:600;line-height:1.5;margin-top:3px}
+.diag-res{margin-top:18px;font-size:15px;font-weight:700;color:var(--ink3);transition:.2s}
+.diag-res.on{color:var(--blue)}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.flow span{padding:6px 2px}
+.flow em{font-style:normal;color:var(--blue);padding:6px 0}
+.soap{margin-top:16px;border-top:1px solid var(--line)}
+.soap div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.soap b{flex:none;width:26px;height:26px;border-radius:6px;background:var(--blue-t);color:var(--blue);font-size:14px;font-weight:800;display:grid;place-items:center}
+.soap p{font-size:14.5px;color:var(--ink2);line-height:1.55}
+.soap p strong{color:var(--ink);display:block;font-size:15px}
+.case .steps{margin-top:14px;border-top:1px solid var(--line)}
+.case .steps div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
+.case .steps div:last-child{border-bottom:0}
+.case .steps dt{flex:none;width:68px;font-weight:700;color:var(--ink3)}
+.case .steps dd{flex:1;color:var(--ink2)}
+.case .steps .ok dd{color:var(--ink);font-weight:600}
+.case .tx .key{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:600;color:var(--ink)}
+.insight .lines{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.insight .lines p{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.45;text-wrap:balance}
+.insight .lines p:nth-child(2){color:var(--blue)}
+.insight .sign{margin-top:34px;font-size:16px;font-weight:700}
+.insight .sign small{display:block;font-size:13px;color:var(--ink3);font-weight:600;margin-top:4px}
+
+.pain .kakao{margin:26px -8px 0;display:flex;flex-direction:column;gap:8px}
+.pain .kakao img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.pain .kcap{margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.5)}
+.pain .kread{margin-top:18px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.78)}
 </style>
 </head>
 <body>
@@ -245,24 +310,13 @@ section{scroll-margin-top:48px}
   <!-- 탭 -->
   <nav class="tabs" id="tabs">
     <a href="#t-intro" class="on">소개</a>
-    <a href="#t-class">커리큘럼</a>
     <a href="#t-coach">강사</a>
+    <a href="#t-class">커리큘럼</a>
     <a href="#t-guide">혜택·안내</a>
   </nav>
 
   <!-- 소개 -->
   <section id="t-intro">
-    <div class="cover">
-      <div class="txt">
-        <div class="kyle">KYLE WORKSHOP</div>
-        <h2>신입 트레이너를 위한<br>필수 생존 전략</h2>
-        <p class="lead">트레이너로 취업하는 것과,<br>트레이너로 살아남는 것은 다릅니다.</p>
-        <p class="p">운동을 가르치는 전문성부터 OT·재등록, 회원·매출관리까지. 신입 트레이너가 현장에서 스스로 판단하고 일하기 위한 3시간 실무 교육입니다.</p>
-        <div class="chips"><span>전문성</span><span>세일즈</span><span>회원·매출관리</span></div>
-        <div class="when">2026.12.20(일)<b>13:00 – 16:00</b></div>
-      </div>
-    </div>
-
     <div class="blk">
       <div class="h2">운동을 좋아해서<br>트레이너가 됐습니다</div>
       <p class="p">그런데 막상 현장에서 해야 할 일은 생각보다 많습니다.<br>회원에게 운동을 가르치고, OT에서 PT를 제안하고, 등록한 회원을 관리하며 매달 매출도 만들어야 합니다.</p>
@@ -271,7 +325,32 @@ section{scroll-margin-top:48px}
         <div class="q">“OT에서 회원에게 무슨 말을 해야 할까요?”</div>
         <div class="q">“재등록할 회원도 없고 OT도 없는데, 이번 달 매출은 어떻게 만들죠?”</div>
       </div>
-      <p class="em">신입에게 필요한 것은 막연한 동기부여가 아니라, <span class="hl">실제 현장에서 일하는 방법</span>입니다.</p>
+    </div>
+
+    <div class="blk pain">
+      <div class="eyebrow">가장 무력해지는 순간</div>
+      <p class="quote">“이번 달 매출이 없어요.”</p>
+      <p class="p">재등록 대상자도 없습니다. 센터에서 들어오는 OT도 없습니다.<br>그런데 기존 회원의 수업은 계속 소진되고, 다음 달 급여가 걱정되기 시작합니다.</p>
+      <div class="kakao">
+        <img src="/assets/kyle-workshop/case-a1.jpg" alt="실제 수강생 카카오톡 캡처" loading="lazy">
+        <img src="/assets/kyle-workshop/case-a2.jpg" alt="실제 수강생 카카오톡 캡처" loading="lazy">
+      </div>
+      <p class="kcap">실제 수강생 카카오톡 캡처</p>
+      <p class="kread">두 캡처는 서로 다른 트레이너의 이야기입니다. 한 사람은 체력적인 어려움을, 다른 사람은 센터에서의 경험과 직업에 대한 회의감을 이야기했습니다. 각각의 상황은 다르지만, 열심히 일하는 것과 별개로 매출을 계획하고 준비하는 과정이 부족하다는 공통점을 확인했습니다.</p>
+      <p class="call">트레이너가 가장 무력해지는 순간은 매출이 없을 때가 아니라, <b>미래에 대한 답이 보이지 않을 때</b>입니다.</p>
+    </div>
+
+    <div class="blk">
+      <div class="eyebrow">SELF CHECK</div>
+      <div class="h2">주니어 트레이너가<br>가장 먼저 확인할 네 가지</div>
+      <p class="p">같은 매출 부족이라도 원인이 다르면 다음 행동도 달라집니다. 지금 내 상황에 가까운 것을 눌러 보세요.</p>
+      <div class="diag" id="diag">
+        <label><input type="checkbox"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><span class="ax">신규유입<i>3교시에서 다룹니다</i></span><span class="qq">상담할 회원 자체가 부족한가?</span></span></label>
+        <label><input type="checkbox"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><span class="ax">상담 전환<i>2교시에서 다룹니다</i></span><span class="qq">OT는 있는데 필요한 서비스의 가치를 설명하기 어려운가?</span></span></label>
+        <label><input type="checkbox"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><span class="ax">재등록<i>2교시에서 다룹니다</i></span><span class="qq">기존 회원의 다음 단계를 준비하고 제안했는가?</span></span></label>
+        <label><input type="checkbox"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><span class="ax">매출관리<i>3교시에서 다룹니다</i></span><span class="qq">남은 수업과 다음 달 매출을 근거 있게 파악하고 있는가?</span></span></label>
+      </div>
+      <p class="diag-res" id="diag-res">여러 항목이 동시에 막힐 수 있습니다.</p>
     </div>
 
     <div class="blk owner">
@@ -288,70 +367,6 @@ section{scroll-margin-top:48px}
         <p class="em" style="margin-top:0">신입에게 필요한 것은 더 열심히 하라는 지시가 아니라, <span class="hl">스스로 공부하고 상담하고 회원을 관리할 수 있는 기준</span>입니다.</p>
         <p class="p">이번 교육은 센터 내부 교육을 대체하지 않습니다. 소속 트레이너가 현장에서 필요한 실무 역량과 판단 기준을 보완할 수 있도록 돕습니다.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 커리큘럼 -->
-  <section id="t-class">
-    <div class="blk">
-      <div class="eyebrow">CURRICULUM</div>
-      <div class="h2">3시간 동안<br>무엇을 배우나요?</div>
-      <img class="wide" src="/assets/kyle-workshop/small-group.jpg" alt="소그룹 토론 현장" loading="lazy">
-      <div class="cls">
-        <div class="cl">
-          <div class="no">1교시</div>
-          <h3>전문성</h3>
-          <p class="say">“무엇을, 어떻게 공부해야 할까요?”</p>
-          <p class="p">해부학과 트레이닝 공부법, 국내·국제 자격증 선택 기준, 회원의 움직임을 관찰하고 이해하는 방법을 다룹니다.</p>
-          <p class="p"><b>WHY → HOW → 수업 적용 → 결과 확인</b>의 흐름으로, 공부의 우선순위를 정하고 배운 지식을 실제 운동지도에 연결합니다.</p>
-        </div>
-        <div class="cl">
-          <div class="no">2교시</div>
-          <h3>세일즈</h3>
-          <p class="say">“PT 30회를 판매한다면, 그 30회로 무엇을 제공할 건가요?”</p>
-          <p class="p">OT와 PT 상담, SOAP 기반 회원 분석, 클로징 제안서의 작성 방향을 살펴봅니다. 신뢰와 기대를 형성하고, 회원의 과거·현재·미래를 연결해 재등록을 제안하는 방법도 다룹니다.</p>
-          <p class="p">가격표를 소개하는 것을 넘어, 회원에게 제공할 서비스의 가치를 구체화하고 설명합니다.</p>
-        </div>
-        <div class="cl">
-          <div class="no">3교시</div>
-          <h3>회원·매출관리</h3>
-          <p class="say">“내 회원의 잔여 세션과 다음 달 매출을 알고 있나요?”</p>
-          <p class="p">잔여 세션과 예상 소진 시점, 재등록 일정과 회원 리스크를 살펴봅니다. 확정매출·예상매출 관리, 신규유입 준비와 센티프 활용 실무 사례도 함께 다룹니다.</p>
-          <p class="p">회원별 수업 현황을 근거로 다음 행동을 결정하고 매출을 체계적으로 관리합니다.</p>
-          <p class="p">회원의 고민과 SOAP 기록에서 릴스 소재를 찾고, 간단한 대본을 기획해 상담 기회로 연결하는 방향도 살펴봅니다. SNS는 주제가 아니라, 신입 트레이너의 업무를 돕는 하나의 방법입니다.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="blk cases">
-      <div class="eyebrow">REAL CASES</div>
-      <div class="h2">설명만 하는<br>교육이 아닙니다</div>
-      <p class="p">현장에서 사용한 기록과 적용 사례를 통해, 배운 내용을 업무에 연결하는 방법을 살펴봅니다.</p>
-      <div class="case">
-        <div class="shots"><img src="/assets/kyle-workshop/case-a1.jpg" alt="실제 수강생 카카오톡 캡처" loading="lazy"><img src="/assets/kyle-workshop/case-a2.jpg" alt="실제 수강생 카카오톡 캡처" loading="lazy"></div>
-        <div class="tx"><em>사례 A · 실제 수강생 카카오톡 캡처</em><h4>매출이 불안했던 트레이너</h4><p>핵심은 더 열심히 하라는 것이 아니라, 현재 매출을 기록하고 다음 제안을 준비할 수 있는 기준을 만드는 것입니다.</p></div>
-      </div>
-      <div class="case">
-        <div class="shots two"><img src="/assets/kyle-workshop/case-b1.jpg" alt="회원 후기" loading="lazy"><img src="/assets/kyle-workshop/case-b2.jpg" alt="회원 후기" loading="lazy"></div>
-        <div class="tx"><em>사례 B · 회원 후기와 제안 자료</em><h4>SOAP를 활용한 재등록 제안</h4><p>핵심은 회원의 과거와 현재를 정리한 뒤, 앞으로의 서비스를 눈에 보이는 제안으로 전달하는 것입니다.</p></div>
-      </div>
-      <div class="case">
-        <div class="shots"><img src="/assets/kyle-workshop/case-c1.jpg" alt="회원 사례를 담은 릴스 캡처" loading="lazy"><img src="/assets/kyle-workshop/case-c2.jpg" alt="회원 사례를 담은 릴스 캡처" loading="lazy"></div>
-        <div class="tx"><em>사례 C · 회원 사례를 담은 릴스 캡처</em><h4>SOAP를 활용한 릴스</h4><p>핵심은 수업에서 쌓은 전문성을 다음 회원에게도 이해할 수 있는 형태로 남기는 것입니다.</p></div>
-      </div>
-    </div>
-
-    <div class="blk">
-      <div class="h2">회원관리,<br>기록하는 것만으로<br>충분할까요?</div>
-      <p class="p">회원정보와 수업 기록이 있어도, 데이터를 어떻게 해석하고 활용할지는 트레이너의 판단이 필요합니다.<br>이번 교육에서는 회원관리의 기준을 설명하고, 필요한 과정에서 센티프의 실무 활용을 연결합니다.</p>
-      <div class="list">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>회원의 상담 내용과 수업 기록 확인</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>회원의 진행 상황과 변화 점검</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>잔여 세션과 수강권 현황 확인</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>기록을 바탕으로 다음 행동 결정</div>
-      </div>
-      <p class="em">회원관리의 기준을 배우고,<br><span class="hl">그 기준을 현장에서 활용하는 방법</span>까지.</p>
-      <p class="support">이 워크샵은 카일이 기획·진행하며,<br>센티프는 장소와 회원관리 솔루션 활용을 지원합니다.</p>
     </div>
   </section>
 
@@ -374,12 +389,84 @@ section{scroll-margin-top:48px}
       </div>
       <p class="em">PT를 무조건 많이 판매하는 방법이 아닙니다.</p>
       <p class="p">회원에게 제공할 서비스를 설계하고, 그 가치를 설명하며, 실제로 관리하는 방법을 다룹니다.</p>
-      <div class="slot-d">[확인된 교육 이력 및 실적 삽입 예정]</div>
       <div class="past">
         <img src="/assets/kyle-workshop/group-sales.jpg" alt="세일즈 워크샵" loading="lazy">
         <img src="/assets/kyle-workshop/group-revenue.jpg" alt="매출통제 워크샵" loading="lazy">
       </div>
       <p class="cap">지난 워크샵 현장</p>
+    </div>
+  </section>
+
+  <!-- 커리큘럼 -->
+  <section id="t-class">
+    <div class="blk">
+      <div class="eyebrow">CURRICULUM</div>
+      <div class="h2">3시간 동안<br>무엇을 배우나요?</div>
+      <p class="p">전문성, 세일즈, 회원·매출관리는 서로 다른 세 가지 일이 아닙니다. 한 명의 회원을 처음 만나고, 지도하고, 다음 단계를 함께 결정하는 하나의 과정입니다.</p>
+      <div class="flow"><span>회원 이해</span><em>→</em><span>운동 설계</span><em>→</em><span>가치 제안</span><em>→</em><span>서비스 제공</span><em>→</em><span>회원관리</span><em>→</em><span>다음 단계</span></div>
+      <img class="wide" src="/assets/kyle-workshop/small-group.jpg" alt="소그룹 토론 현장" loading="lazy" style="aspect-ratio:1/1;object-position:50% 95%">
+      <div class="cls">
+        <div class="cl"><div class="rail"><b>1</b><i></i></div><div class="bd">
+          <div class="no">1교시</div>
+          <h3>전문성</h3>
+          <p class="say">“무엇을, 어떻게 공부해야 할까요?”</p>
+          <ul class="learn"><li>해부학과 트레이닝 공부법</li><li>자격증 선택</li><li>회원 관찰과 운동 설계</li></ul>
+          <details class="more"><summary><span class="o">자세히 보기</span><span class="c">접기</span></summary>
+          <p class="p">해부학과 트레이닝 공부법, 국내·국제 자격증 선택 기준, 회원의 움직임을 관찰하고 이해하는 방법을 다룹니다.</p>
+          <p class="p"><b>WHY → HOW → 수업 적용 → 결과 확인</b>의 흐름으로, 공부의 우선순위를 정하고 배운 지식을 실제 운동지도에 연결합니다.</p></details>
+          </div></div>
+        <div class="cl"><div class="rail"><b>2</b><i></i></div><div class="bd">
+          <div class="no">2교시</div>
+          <h3>세일즈</h3>
+          <p class="say">“PT 30회를 판매한다면, 그 30회로 무엇을 제공할 건가요?”</p>
+          <ul class="learn"><li>OT·재등록</li><li>SOAP</li><li>클로징 제안서</li><li>신뢰감과 기대감을 전달하는 방법</li></ul>
+          <div class="soap">
+            <div><b>S</b><p><strong>회원의 이야기</strong>회원이 직접 말한 목표, 경험, 불편과 바람</p></div>
+            <div><b>O</b><p><strong>관찰한 사실</strong>트레이너가 확인한 움직임과 수행 내용 등 구체적인 사실</p></div>
+            <div><b>A</b><p><strong>분석</strong>S와 O를 바탕으로 정리한 현재 상태와 우선 과제</p></div>
+            <div><b>P</b><p><strong>계획</strong>우선 과제에 맞춘 단계별 운동과 확인 방법</p></div>
+          </div>
+          <details class="more"><summary><span class="o">자세히 보기</span><span class="c">접기</span></summary>
+          <p class="p">OT와 PT 상담, SOAP 기반 회원 분석, 클로징 제안서의 작성 방향을 살펴봅니다. 신뢰와 기대를 형성하고, 회원의 과거·현재·미래를 연결해 재등록을 제안하는 방법도 다룹니다.</p>
+          <p class="p">가격표를 소개하는 것을 넘어, 회원에게 제공할 서비스의 가치를 구체화하고 설명합니다.</p></details>
+          </div></div>
+        <div class="cl"><div class="rail"><b>3</b><i></i></div><div class="bd">
+          <div class="no">3교시</div>
+          <h3>회원·매출관리</h3>
+          <p class="say">“내 회원의 잔여 세션과 다음 달 매출을 알고 있나요?”</p>
+          <ul class="learn"><li>잔여 세션</li><li>회원 리스크</li><li>확정·예상매출</li><li>신규유입 준비</li><li>회원 기록과 전문성을 SNS 콘텐츠로 연결</li></ul>
+          <details class="more"><summary><span class="o">자세히 보기</span><span class="c">접기</span></summary>
+          <p class="p">잔여 세션과 예상 소진 시점, 재등록 일정과 회원 리스크를 살펴봅니다. 확정매출·예상매출 관리와 신규유입 준비도 함께 다룹니다.</p>
+          <p class="p">회원별 수업 현황을 근거로 다음 행동을 결정하고 매출을 체계적으로 관리합니다.</p>
+          <p class="p">회원의 고민과 SOAP 기록에서 릴스 소재를 찾고, 간단한 대본을 기획해 상담 기회로 연결하는 방향도 살펴봅니다. SNS는 주제가 아니라, 신입 트레이너의 업무를 돕는 하나의 방법입니다.</p></details>
+          </div></div>
+      </div>
+    </div>
+
+    <div class="blk cases">
+      <div class="eyebrow">REAL CASES</div>
+      <div class="h2">설명만 하는<br>교육이 아닙니다</div>
+      <p class="p">현장에서 사용한 기록과 적용 사례를 통해, 배운 내용을 업무에 연결하는 방법을 살펴봅니다. 각 자료는 서로 다른 사례이며, 확인되지 않은 성과는 단정하지 않습니다.</p>
+      <div class="case">
+        <div class="shots two"><img src="/assets/kyle-workshop/case-b1-fit.jpg" alt="회원 후기" loading="lazy" style="flex:0.7576 1 0"><img src="/assets/kyle-workshop/case-b2-fit.jpg" alt="회원 후기" loading="lazy" style="flex:0.886 1 0"></div>
+        <div class="tx"><em>사례 A · 회원 후기와 제안 자료</em><h4>SOAP를 활용한 재등록 제안</h4><dl class="steps"><div><dt>미리 확인</dt><dd>전월에 재등록을 위한 클로징 대상 회원을 확인했습니다.</dd></div><div><dt>자료 정리</dt><dd>SOAP 양식과 템플릿에 맞춰 회원에 관한 자료를 정리하고, 트레이너와 앞으로의 세일즈 방향을 함께 점검했습니다.</dd></div><div><dt>제안</dt><dd>정리한 내용을 회원에게 보여주며 앞으로 제공할 서비스와 방향을 설명했습니다.</dd></div><div class="ok"><dt>확인된 결과</dt><dd>재등록이 이루어졌고, 이후 네이버 후기를 받았습니다.</dd></div></dl><p class="key">핵심은 회원의 과거와 현재를 정리한 뒤, 앞으로의 서비스를 눈에 보이는 제안으로 전달하는 것입니다.</p></div>
+      </div>
+      <div class="case">
+        <div class="shots"><img src="/assets/kyle-workshop/case-c1.jpg" alt="회원 사례를 담은 릴스 캡처" loading="lazy"><img src="/assets/kyle-workshop/case-c2.jpg" alt="회원 사례를 담은 릴스 캡처" loading="lazy"></div>
+        <div class="tx"><em>사례 B · 회원 사례를 담은 릴스 캡처</em><h4>SOAP를 활용한 릴스</h4><dl class="steps"><div><dt>고민에서 출발</dt><dd>프리웨이트를 배우고 싶거나 운동이 두렵다는 등 회원의 말과 관심사를 소재로 삼습니다.</dd></div><div><dt>수업 과정 기록</dt><dd>SOAP로 정리한 회원의 이야기와 관찰, 분석, 계획을 바탕으로 어떤 과정을 제공하는지 설명할 수 있습니다.</dd></div><div><dt>상담에 활용</dt><dd>비슷한 고민을 가진 회원에게 관련 사례를 보여주며 “저는 이런 방식으로 관리합니다”라고 구체적으로 전달합니다.</dd></div></dl><p class="key">핵심은 수업에서 쌓은 전문성을 다음 회원에게도 이해할 수 있는 형태로 남기는 것입니다.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="h2">회원관리,<br>기록하는 것만으로<br>충분할까요?</div>
+      <p class="p">회원정보와 수업 기록이 있어도, 데이터를 어떻게 해석하고 활용할지는 트레이너의 판단이 필요합니다.<br>이번 교육에서는 회원관리의 기준을 세우고, 기록을 근거로 다음 행동을 결정하는 방법까지 다룹니다.</p>
+      <div class="list">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>회원의 상담 내용과 수업 기록 확인</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>회원의 진행 상황과 변화 점검</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>잔여 세션과 수강권 현황 확인</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#0033FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>기록을 바탕으로 다음 행동 결정</div>
+      </div>
+      <p class="em">회원관리의 기준을 배우고,<br><span class="hl">그 기준을 현장에서 활용하는 방법</span>까지.</p>
     </div>
   </section>
 
@@ -396,6 +483,17 @@ section{scroll-margin-top:48px}
       </div>
     </div>
 
+    <div class="blk insight">
+      <div class="eyebrow">마지막 통찰</div>
+      <div class="lines">
+        <p>좋은 수업을 제공할 수 있어야 합니다.</p>
+        <p>그 가치를 회원에게 전달할 수 있어야 합니다.</p>
+        <p>다음 달에도 회원을 만날 수 있는 구조를 만들어야 합니다.</p>
+      </div>
+      <p class="p">트레이너로 살아남는다는 것은 단순히 매달 결제를 만들어내는 일이 아닙니다. 회원에게 필요한 사람이 되면서, 자신이 하는 일을 지속할 수 있는 방법을 만들어가는 것입니다.</p>
+      <p class="sign">수업은 혼자 해도, 매출은 함께합니다.<small>매출 디렉터 카일(KYLE)</small></p>
+    </div>
+
     <div class="blk final">
       <div class="h2">신입 트레이너를 위한<br>필수 생존 전략</div>
       <p class="p">트레이너로 오래 일하고 싶다면,<br>이제 일하는 방법을 배울 차례입니다.</p>
@@ -410,7 +508,7 @@ section{scroll-margin-top:48px}
     </div>
   </section>
 
-  <div class="foot">주최 <b>KYLE</b> · 지원 <b>SSENTIF</b></div>
+  <div class="foot"><span>주최 <b>KYLE</b></span><span class="dot"></span><span>지원 <img src="/assets/brand/ssentif_textlogo_dark.png" alt="SSENTIF"></span></div>
 </div>
 
 <div class="cta"><div class="in">
@@ -435,6 +533,15 @@ section{scroll-margin-top:48px}
       t.classList.add('show'); clearTimeout(t._h);
       t._h = setTimeout(function(){ t.classList.remove('show'); }, 1800);
     }
+  });
+
+  // 자가 점검
+  var dg = document.getElementById('diag'), dr = document.getElementById('diag-res');
+  if (dg) dg.addEventListener('change', function(){
+    var n = dg.querySelectorAll('input:checked').length;
+    dr.textContent = n ? '체크한 ' + n + '가지, 이번 워크샵에서 함께 다룹니다.' : '여러 항목이 동시에 막힐 수 있습니다.';
+    dr.classList.toggle('on', n > 0);
+    window.dataLayer.push({event:'kyle_workshop_selfcheck', count:n});
   });
 
   // 사진 장 번호

@@ -2130,6 +2130,150 @@ var io=new IntersectionObserver(function(es){ var vis=es[es.length-1].isIntersec
 
 </script>
 <style>
+/* ═ 6 도입 전과 후 v5(11-30): 스크롤에 맞춰 단계가 하나씩 바뀐다. 카드가 화면 가운데쯤 올라오면 도입 전(회색 쪽지·종이 그림) → 도입 후(짙은 카드·실제 앱 화면)로 넘어가고, 올리면 되돌아간다. 단계 사이 선도 그때 점선 → 민트 실선. 위 버튼은 한꺼번에 전·후를 보는 용도 ═ */
+.bx { background: var(--soft); padding: 88px 0 96px; overflow: hidden; }
+.bx-head { text-align: center; }
+.bx-head h2 { font-size: 1.85rem; line-height: 1.34; font-weight: 800; letter-spacing: -.03em; }
+.bx-sw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin-top: 26px; padding: 4px; border-radius: 14px; background: #E3E6EA; }
+.bx-sw::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(13,15,18,.12); transition: transform .5s cubic-bezier(.3,.9,.3,1), background-color .5s ease; }
+.bx-sw button { position: relative; appearance: none; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: -.02em; padding: 11px 20px; min-width: 124px; color: var(--ink); cursor: pointer; transition: color .4s ease; -webkit-tap-highlight-color: transparent; }
+.bx-sw button + button { color: #8A919B; }
+.bx.all-on .bx-sw::before { transform: translateX(100%); background: var(--ink); }
+.bx.all-on .bx-sw button { color: #8A919B; }
+.bx.all-on .bx-sw button + button { color: #fff; }
+.bx-list { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 30px; }
+.bx-row { position: relative; }
+/* 단계 사이를 잇는 선: 도입 전에는 점선, 그 단계가 바뀌면 민트 실선이 아래로 그어진다 */
+.bx-row::before, .bx-row::after { content: ""; position: absolute; left: 32px; top: 100%; height: 30px; width: 0; }
+.bx-row::before { border-left: 2px dashed #B4BAC2; transition: opacity .4s ease; }
+.bx-row::after { border-left: 2px solid var(--mint); transform: scaleY(0); transform-origin: 50% 0; transition: transform .3s ease; }
+.bx-row:last-child::before, .bx-row:last-child::after { display: none; }
+.bx-row.on::before { opacity: 0; }
+.bx-row.on::after { transform: none; transition: transform .45s cubic-bezier(.4,0,.2,1) .35s; }
+.bx-card { border-radius: 20px; padding: 18px; background: #ECEEF1; border: 1px solid #D3D7DC; transform: translateX(var(--x, 0)) rotate(var(--r, 0deg)); opacity: var(--o, 1); transition: transform .6s cubic-bezier(.3,.9,.3,1), opacity .5s ease, background-color .5s ease, border-color .5s ease; will-change: transform; }
+.bx-row.on .bx-card { transform: none; opacity: 1; background: var(--ink); border-color: var(--ink); transition: transform .7s cubic-bezier(.2,1.1,.3,1), opacity .5s ease, background-color .5s ease, border-color .5s ease; }
+.bx-hd { display: flex; align-items: center; gap: 10px; }
+.bx-node { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #B4BAC2; font-size: 11px; font-weight: 800; letter-spacing: .02em; color: #8A919B; font-variant-numeric: tabular-nums; transition: background-color .4s ease, border-color .4s ease, color .4s ease; }
+.bx-row.on .bx-node { border-color: var(--mint); background: var(--mint); color: var(--ink); }
+.bx-st { font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: #7B838E; transition: color .5s ease; }
+.bx-row.on .bx-st { color: var(--mint); }
+.bx-tx { display: grid; margin-top: 12px; }
+.bx-tx > * { grid-area: 1 / 1; align-self: center; transition: opacity .35s ease, transform .5s cubic-bezier(.3,.9,.3,1); }
+.bx-off { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; letter-spacing: -.03em; color: #5B636E; word-break: keep-all; }
+.bx-on { opacity: 0; transform: translateY(8px); }
+.bx-on s { display: block; font-size: 13.5px; line-height: 1.5; letter-spacing: -.02em; color: rgba(255,255,255,.42); text-decoration-color: rgba(255,255,255,.42); word-break: keep-all; }
+.bx-on p { margin: 6px 0 0; font-size: 18.5px; line-height: 1.46; font-weight: 700; letter-spacing: -.03em; color: #fff; word-break: keep-all; }
+.bx-row.on .bx-off { opacity: 0; transform: translateY(-8px); }
+.bx-row.on .bx-on { opacity: 1; transform: none; transition-delay: .12s; }
+/* 그림 자리: 도입 전 = 흑백에 가까운 현장 사진(11-30 AI 생성 시안, 센티프짐 실사로 교체 예정), 도입 후 = 같은 자리에 실제 앱 화면 */
+.bx-ui { position: relative; margin-top: 16px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #E0E3E8; transition: background-color .5s ease; }
+.bx-ph { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.8) contrast(.94) brightness(1.03); transition: opacity .35s ease, transform .5s cubic-bezier(.3,.9,.3,1); }
+.bx-ui .bx-shot { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; opacity: 0; transform: translateY(16px) scale(.97); transition: opacity .35s ease, transform .5s cubic-bezier(.3,.9,.3,1); }
+.bx-row.on .bx-ui { background: #fff; transition-delay: .2s; }
+.bx-row.on .bx-ph { opacity: 0; transform: scale(.94); }
+.bx-row.on .bx-ui .bx-shot { opacity: 1; transform: none; transition: opacity .5s ease .22s, transform .7s cubic-bezier(.2,1,.3,1) .22s; }
+@media (min-width: 900px) {
+  .bx { padding: 130px 0 140px; }
+  .bx-head h2 { font-size: 2.6rem; }
+  .bx-sw { margin-top: 34px; }
+  .bx-sw button { font-size: 16px; padding: 13px 28px; min-width: 150px; }
+  .bx-list { max-width: 1000px; margin: 56px auto 0; gap: 36px; }
+  .bx-row::before, .bx-row::after { left: 59px; height: 36px; }
+  .bx-card { display: grid; grid-template-columns: 1fr 460px; align-items: center; gap: 48px; padding: 36px 36px 36px 44px; border-radius: 28px; }
+  .bx-node { width: 32px; height: 32px; font-size: 12px; }
+  .bx-st { font-size: 16px; }
+  .bx-tx { margin-top: 18px; }
+  .bx-off { font-size: 26px; line-height: 1.46; }
+  .bx-on s { font-size: 16px; }
+  .bx-on p { margin-top: 10px; font-size: 27px; line-height: 1.44; }
+  .bx-ui { margin-top: 0; border-radius: 16px; }
+}
+/* 1번(신규 상담) 도입 후 장면(11-30): 상담을 녹음한다(파형이 움직임) → 리포트로 정리하는 중(파형이 잦아듦) → 리포트가 올라온다. 카드가 켜져 있는 동안 9초 주기로 반복 */
+.bx-rec { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #fff; opacity: 0; pointer-events: none; }
+.bx-mic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); }
+.bx-mic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bx-mic svg rect { fill: #fff; stroke: none; }
+.bx-wave { display: flex; align-items: center; gap: 3px; height: 44px; }
+.bx-wave i { width: 3px; height: calc(var(--h) * 1%); border-radius: 2px; background: var(--mint-d); transform: scaleY(.25); }
+.bx-recl { display: grid; font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.bx-recl span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 7px; }
+.bx-recl span + span { opacity: 0; color: var(--mint-d); }
+.bx-recl em { width: 7px; height: 7px; border-radius: 50%; background: #F0483E; }
+.bx-row.on .bx-rec { animation: bxRec 9s .25s infinite both; }
+.bx-row.on .bx-wave { animation: bxWave 9s .25s infinite both; }
+.bx-row.on .bx-wave i { animation: bxBar .62s calc(var(--d) * -.09s) ease-in-out infinite alternate; }
+.bx-row.on .bx-recl span { animation: bxL1 9s .25s infinite both; }
+.bx-row.on .bx-recl span + span { animation: bxL2 9s .25s infinite both; }
+.bx-row.on .bx-recl em { animation: bxDot 1s steps(2, jump-none) infinite; }
+.bx-row.on .bx-voice .bx-shot { animation: bxShot 9s .25s infinite both; }
+@keyframes bxRec { 0%, 48% { opacity: 1; transform: none; } 54%, 95% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
+@keyframes bxWave { 0%, 34% { transform: scaleY(1); } 40%, 100% { transform: scaleY(.1); } }
+@keyframes bxBar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@keyframes bxL1 { 0%, 35% { opacity: 1; } 39%, 100% { opacity: 0; } }
+@keyframes bxL2 { 0%, 37% { opacity: 0; } 41%, 100% { opacity: 1; } }
+@keyframes bxDot { from { opacity: 1; } to { opacity: .25; } }
+@keyframes bxShot { 0%, 47% { opacity: 0; transform: translateY(26px) scale(.96); } 56%, 100% { opacity: 1; transform: none; } }
+@media (min-width: 900px) { .bx-mic { width: 58px; height: 58px; } .bx-mic svg { width: 27px; height: 27px; } .bx-wave { height: 60px; gap: 4px; } .bx-wave i { width: 4px; } .bx-recl { font-size: 16px; } .bx-rec { gap: 18px; } }
+@media (prefers-reduced-motion: reduce) { .bx-rec { display: none; } .bx-row.on .bx-voice .bx-shot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bx *, .bx *::before, .bx *::after { transition: none !important; } }
+</style>
+<section class="bx" id="change">
+  <div class="hx-wrap">
+    <div class="bx-head fade-up">
+      <span class="hx-eyebrow">도입 전과 후</span>
+      <h2>센티프를 도입하면<br>센터 운영이 이렇게 바뀝니다</h2>
+      <div class="bx-sw" role="group" aria-label="도입 전과 후 비교"><button type="button" data-on="0" aria-pressed="true">도입 전</button><button type="button" data-on="1" aria-pressed="false">센티프 도입 후</button></div>
+    </div>
+    <ol class="bx-list">
+        <li class="bx-row" style="--r:-1.2deg;--x:-3px">
+          <div class="bx-card">
+            <div class="bx-body"><div class="bx-hd"><span class="bx-node">01</span><b class="bx-st">신규 상담</b></div>
+              <div class="bx-tx"><p class="bx-off">매뉴얼 없이 인바디 종이 한 장으로 상담합니다.</p><div class="bx-on" aria-hidden="true"><s>인바디 종이 한 장으로 상담</s><p>상담을 녹음하면, 리포트가 자동으로 완성됩니다.</p></div></div></div>
+            <div class="bx-ui bx-voice"><img class="bx-ph" src="assets/change/b1.webp" alt="상담 테이블 위에 놓인 인바디 결과지 한 장" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c1.webp" alt="상담 리포트 화면: 출석률과 완료 수업, 운동 유형별 비율" width="800" height="600" loading="lazy" decoding="async"><div class="bx-rec" aria-hidden="true"><span class="bx-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg></span><div class="bx-wave"><i style="--d:0;--h:38"></i><i style="--d:4;--h:64"></i><i style="--d:8;--h:90"></i><i style="--d:1;--h:52"></i><i style="--d:5;--h:100"></i><i style="--d:9;--h:70"></i><i style="--d:2;--h:44"></i><i style="--d:6;--h:84"></i><i style="--d:10;--h:58"></i><i style="--d:3;--h:96"></i><i style="--d:7;--h:48"></i><i style="--d:0;--h:76"></i><i style="--d:4;--h:100"></i><i style="--d:8;--h:60"></i><i style="--d:1;--h:40"></i><i style="--d:5;--h:88"></i><i style="--d:9;--h:66"></i><i style="--d:2;--h:94"></i><i style="--d:6;--h:50"></i><i style="--d:10;--h:78"></i><i style="--d:3;--h:42"></i><i style="--d:7;--h:86"></i><i style="--d:0;--h:62"></i><i style="--d:4;--h:98"></i><i style="--d:8;--h:54"></i><i style="--d:1;--h:72"></i><i style="--d:5;--h:46"></i><i style="--d:9;--h:68"></i></div><div class="bx-recl"><span><em></em>상담 녹음 중</span><span>리포트로 정리하는 중</span></div></div></div>
+          </div>
+        </li>
+        <li class="bx-row" style="--r:1deg;--x:4px">
+          <div class="bx-card">
+            <div class="bx-body"><div class="bx-hd"><span class="bx-node">02</span><b class="bx-st">수업 · 회원 관리</b></div>
+              <div class="bx-tx"><p class="bx-off">수업과 회원 관리가 강사 개인에게 달려 있습니다.</p><div class="bx-on" aria-hidden="true"><s>강사 개인에게 의존</s><p>어느 강사가 맡아도 같은 체계로 수업하고 관리합니다.</p></div></div></div>
+            <div class="bx-ui"><img class="bx-ph" src="assets/change/b2.webp" alt="강사 책상에 흩어진 수첩과 휴대폰 메모, 포스트잇" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c2.webp" alt="수업일지 화면: 세트 기록과 수업 사진" width="800" height="600" loading="lazy" decoding="async"></div>
+          </div>
+        </li>
+        <li class="bx-row" style="--r:-.8deg;--x:-2px">
+          <div class="bx-card">
+            <div class="bx-body"><div class="bx-hd"><span class="bx-node">03</span><b class="bx-st">재등록</b></div>
+              <div class="bx-tx"><p class="bx-off">회원이 떠난 뒤에야 알게 됩니다.</p><div class="bx-on" aria-hidden="true"><s>떠난 뒤에야 알게 됨</s><p>재등록할 때를 먼저 알려 주고, 그동안의 변화를 리포트로 보여 줍니다.</p></div></div></div>
+            <div class="bx-ui"><img class="bx-ph" src="assets/change/b3.webp" alt="체크가 끊긴 종이 출석부" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c3.webp" alt="관리자 업무 알림 화면: 만료 임박 회원과 재등록 상담 안내" width="800" height="600" loading="lazy" decoding="async"></div>
+          </div>
+        </li>
+        <li class="bx-row" style="--r:2deg;--x:12px;--o:.6">
+          <div class="bx-card">
+            <div class="bx-body"><div class="bx-hd"><span class="bx-node">04</span><b class="bx-st">강사 퇴사</b></div>
+              <div class="bx-tx"><p class="bx-off">강사가 나가면 회원도 기록도 함께 사라집니다.</p><div class="bx-on" aria-hidden="true"><s>회원도 기록도 함께 사라짐</s><p>모든 기록이 센터에 남아, 다음 강사가 그대로 이어받습니다.</p></div></div></div>
+            <div class="bx-ui"><img class="bx-ph" src="assets/change/b4.webp" alt="비워진 강사 책상과 빈 파일철" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c4.webp" alt="회원 활동 기록 화면: 식단, 체중, 체형, 개인운동 기록" width="800" height="600" loading="lazy" decoding="async"></div>
+          </div>
+        </li>
+    </ol>
+  </div>
+</section>
+<script>
+// 6 도입 전과 후: 스크롤에 맞춰 단계별 전환. 카드가 화면 가운데쯤(가운데보다 화면 높이의 ON 만큼 아래)까지 올라오면 도입 후 — 또는 카드의 SEEN(85%)이 화면에 들어오면 바로 도입 후(11-30: 가운데 기준만 쓰면 휴대폰에서 지나가고 나서야 바뀌었다). 거기서 OFF 만큼 더 내려가면 다시 도입 전(간격으로 깜빡임 방지).
+// 위 버튼을 누르면 4단계를 한꺼번에 바꾸고, 그 구역이 화면을 벗어날 때까지 스크롤 전환을 쉰다
+(function(){ var sec=document.getElementById('change'); if(!sec) return;
+  var rows=[].slice.call(sec.querySelectorAll('.bx-row')), btns=[].slice.call(sec.querySelectorAll('.bx-sw button')), manual=false, ticking=false, ON=.04, OFF=.1, SEEN=.85;
+  function setRow(r,on){ if(r._on===on) return; r._on=on; r.classList.toggle('on',on); r.querySelector('.bx-off').setAttribute('aria-hidden',String(on)); r.querySelector('.bx-on').setAttribute('aria-hidden',String(!on)); }
+  function sw(){ var n=rows.filter(function(r){return r._on;}).length, all=n===rows.length; sec.classList.toggle('all-on',all); btns.forEach(function(b){ b.setAttribute('aria-pressed',String((b.dataset.on==='1')===all)); }); }
+  function update(){ ticking=false; if(manual) return; var vh=window.innerHeight;
+    rows.forEach(function(r){ var b=r.getBoundingClientRect(), on=Math.max(90,(vh-b.height)/2+vh*ON,vh-b.height*SEEN), t=b.top; if(!r._on&&t<on) setRow(r,true); else if(r._on&&t>on+vh*OFF) setRow(r,false); }); sw(); }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ manual=true; var on=b.dataset.on==='1'; rows.forEach(function(r){ setRow(r,on); }); sw(); }); });
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ rows.forEach(function(r){ setRow(r,true); }); sw(); return; }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  window.addEventListener('resize',update);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ if(!es[es.length-1].isIntersecting&&manual){ manual=false; update(); } }).observe(sec);
+  update();
+})();
+</script>
+<style>
 /* ── 5. 도입 센터 사례(확정된 센터만): 모바일은 옆으로 넘기기, PC는 한 줄 ── */
 .cs { background: var(--ink); color: #fff; padding: 96px 0 100px; overflow: hidden; }
 .cs-head h2 { font-size: 1.85rem; line-height: 1.34; font-weight: 800; color: #fff; }

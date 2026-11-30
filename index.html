@@ -520,6 +520,7 @@
 </style>
 <style>.home-off { display: none !important; } /* 스크롤리텔링 개편(11-06)으로 홈에서 내린 섹션. 배포 전 삭제 여부 결정 */</style>
 <style>.home-hero .hero-text h1{font-weight:700;letter-spacing:-0.04em;line-height:1.2}.home-hero .hero-text h1 .hl{font-weight:700}@media (max-width:600px){.home-hero .hero-text h1{line-height:1.26}}</style>
+<style>@media (max-width: 899px) { .home-hero.has-vid .hero-text h1 { font-size: clamp(22px, 6.9vw, 32px) !important; } }</style>
 <script>(function(){var d=document.documentElement,w=-1,pc=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;function set(){if(innerWidth===w&&!pc)return;w=innerWidth;var t=document.createElement('div');t.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';(document.body||d).appendChild(t);var h=t.offsetHeight||innerHeight;d.removeChild?t.parentNode.removeChild(t):0;d.style.setProperty('--svh',(h/100)+'px');d.classList.toggle('mh700',h<=700);}set();addEventListener('resize',set);})();</script>
 </head>
 <body class="notice-none">
@@ -725,7 +726,7 @@
     <!-- 상단 텍스트 -->
     <div class="hero-scroll-title">
       <div class="hero-text">
-        <h1><span class="hl">PT 회원 만족도</span>,<br>이제 눈으로 보고 관리하세요</h1>
+        <h1>신규 상담부터 재등록까지,<br><span class="hl">센터만의 관리 기준</span>이 생깁니다</h1>
         <p class="lead">수업일지, 식단, 개인운동 피드백으로<br>회원 만족을 쌓고, 강사별 성과를 관리하세요.</p>
         <div class="hero-btns">
           <a href="consulting" class="btn-cta">
@@ -2133,7 +2134,7 @@ var io=new IntersectionObserver(function(es){ var vis=es[es.length-1].isIntersec
 /* ═ 6 도입 전과 후 v5(11-30): 스크롤에 맞춰 단계가 하나씩 바뀐다. 카드가 화면 가운데쯤 올라오면 도입 전(회색 쪽지·종이 그림) → 도입 후(짙은 카드·실제 앱 화면)로 넘어가고, 올리면 되돌아간다. 단계 사이 선도 그때 점선 → 민트 실선. 위 버튼은 한꺼번에 전·후를 보는 용도 ═ */
 .bx { background: var(--soft); padding: 88px 0 96px; overflow: hidden; }
 .bx-head { text-align: center; }
-.bx-head h2 { font-size: 1.85rem; line-height: 1.34; font-weight: 800; letter-spacing: -.03em; }
+.bx-head h2 { font-size: clamp(21px, 6.4vw, 1.85rem); line-height: 1.34; font-weight: 800; letter-spacing: -.04em; } /* 12-01 제목이 길어져 모바일에서 두 줄에 들어가게 */
 .bx-sw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin-top: 26px; padding: 4px; border-radius: 14px; background: #E3E6EA; }
 .bx-sw::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(13,15,18,.12); transition: transform .5s cubic-bezier(.3,.9,.3,1), background-color .5s ease; }
 .bx-sw button { position: relative; appearance: none; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: -.02em; padding: 11px 20px; min-width: 124px; color: var(--ink); cursor: pointer; transition: color .4s ease; -webkit-tap-highlight-color: transparent; }
@@ -2188,7 +2189,7 @@ var io=new IntersectionObserver(function(es){ var vis=es[es.length-1].isIntersec
   .bx-on p { margin-top: 10px; font-size: 27px; line-height: 1.44; }
   .bx-ui { margin-top: 0; border-radius: 16px; }
 }
-/* 1번(신규 상담) 도입 후 장면(11-30): 상담을 녹음한다(파형이 움직임) → 리포트로 정리하는 중(파형이 잦아듦) → 리포트가 올라온다. 카드가 켜져 있는 동안 9초 주기로 반복 */
+/* 1번(신규 상담) 도입 후 장면(11-30): 상담을 녹음한다(파형이 움직임) → 리포트로 정리하는 중(파형이 잦아듦) → 리포트가 올라온다. 장면은 약 2초(11-30 단축), 이후 리포트를 보여 주며 7초 주기로 반복 */
 .bx-rec { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #fff; opacity: 0; pointer-events: none; }
 .bx-mic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); }
 .bx-mic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -2199,73 +2200,123 @@ var io=new IntersectionObserver(function(es){ var vis=es[es.length-1].isIntersec
 .bx-recl span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 7px; }
 .bx-recl span + span { opacity: 0; color: var(--mint-d); }
 .bx-recl em { width: 7px; height: 7px; border-radius: 50%; background: #F0483E; }
-.bx-row.on .bx-rec { animation: bxRec 9s .25s infinite both; }
-.bx-row.on .bx-wave { animation: bxWave 9s .25s infinite both; }
+.bx-row.on .bx-rec { animation: bxRec 7s .25s infinite both; }
+.bx-row.on .bx-wave { animation: bxWave 7s .25s infinite both; }
 .bx-row.on .bx-wave i { animation: bxBar .62s calc(var(--d) * -.09s) ease-in-out infinite alternate; }
-.bx-row.on .bx-recl span { animation: bxL1 9s .25s infinite both; }
-.bx-row.on .bx-recl span + span { animation: bxL2 9s .25s infinite both; }
+.bx-row.on .bx-recl span { animation: bxL1 7s .25s infinite both; }
+.bx-row.on .bx-recl span + span { animation: bxL2 7s .25s infinite both; }
 .bx-row.on .bx-recl em { animation: bxDot 1s steps(2, jump-none) infinite; }
-.bx-row.on .bx-voice .bx-shot { animation: bxShot 9s .25s infinite both; }
-@keyframes bxRec { 0%, 48% { opacity: 1; transform: none; } 54%, 95% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
-@keyframes bxWave { 0%, 34% { transform: scaleY(1); } 40%, 100% { transform: scaleY(.1); } }
+.bx-row.on .bx-voice .bx-shot { animation: bxShot 7s .25s infinite both; }
+@keyframes bxRec { 0%, 30% { opacity: 1; transform: none; } 36%, 95% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
+@keyframes bxWave { 0%, 18% { transform: scaleY(1); } 23%, 100% { transform: scaleY(.1); } }
 @keyframes bxBar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
-@keyframes bxL1 { 0%, 35% { opacity: 1; } 39%, 100% { opacity: 0; } }
-@keyframes bxL2 { 0%, 37% { opacity: 0; } 41%, 100% { opacity: 1; } }
+@keyframes bxL1 { 0%, 18% { opacity: 1; } 21%, 100% { opacity: 0; } }
+@keyframes bxL2 { 0%, 20% { opacity: 0; } 23%, 100% { opacity: 1; } }
 @keyframes bxDot { from { opacity: 1; } to { opacity: .25; } }
-@keyframes bxShot { 0%, 47% { opacity: 0; transform: translateY(26px) scale(.96); } 56%, 100% { opacity: 1; transform: none; } }
+@keyframes bxShot { 0%, 29% { opacity: 0; transform: translateY(26px) scale(.96); } 37%, 100% { opacity: 1; transform: none; } }
 @media (min-width: 900px) { .bx-mic { width: 58px; height: 58px; } .bx-mic svg { width: 27px; height: 27px; } .bx-wave { height: 60px; gap: 4px; } .bx-wave i { width: 4px; } .bx-recl { font-size: 16px; } .bx-rec { gap: 18px; } }
+/* 2·3·4번 장면(11-30): 1번과 같은 흐름(장면 약 2초)(장면 → 정리하는 중 → 실제 화면).
+   2 = 강사 셋이 같은 칸(세트·사진·메모)을 차례로 채운다 · 3 = 만료 임박 알림이 먼저 뜬다 · 4 = 담당 강사 이름만 바뀌고 기록 줄은 그대로 */
+@keyframes bxFill { 0% { background: #EEF0F3; color: #A0A7B0; } 2.500%, 55% { background: var(--mint); color: var(--ink); } 56%, 100% { background: #EEF0F3; color: #A0A7B0; } }
+.bx-s3 .bx-mic svg { fill: none; }
+.bx-al { display: grid; gap: 3px; width: 82%; padding: 12px 14px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 6px 18px -8px rgba(13,15,18,.22); text-align: left; }
+.bx-al em { justify-self: start; padding: 2px 7px; border-radius: 5px; background: #FFEDE2; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: -.02em; color: #D8601A; }
+.bx-al b { margin-top: 3px; font-size: 13.5px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+.bx-al span { font-size: 12px; letter-spacing: -.02em; color: var(--mute); }
+.bx-row.on .bx-al { animation: bxPop 7s .25s infinite both; }
+@keyframes bxPop { 0%, 2% { opacity: 0; transform: translateY(-14px) scale(.96); } 7%, 100% { opacity: 1; transform: none; } }
+/* 2번(12-01 개선): 트레이너 셋의 수업일지가 똑같은 양식으로 동시에 채워진다(세트 3줄 → 사진 → 메모) */
+.bx-same { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 88%; }
+.bx-sc { display: grid; gap: 5px; padding: 9px 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: left; }
+.bx-sc b { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; font-size: 10.5px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
+.bx-sc em { display: grid; place-items: center; flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); font-style: normal; font-size: 9.5px; font-weight: 700; color: #fff; }
+.bx-sc i { display: block; height: 7px; border-radius: 4px; background: #DDE1E6; opacity: 0; transform-origin: 0 50%; }
+.bx-sc i:nth-of-type(1) { --n: 0; } .bx-sc i:nth-of-type(2) { --n: 1; width: 86%; } .bx-sc i:nth-of-type(3) { --n: 2; width: 92%; }
+.bx-sc i.ph { --n: 3; height: 30px; border-radius: 6px; background: #C9F2E4; }
+.bx-sc i.me { --n: 4; width: 64%; }
+.bx-row.on .bx-sc i { animation: bxIn 7s calc(.3s + var(--n) * .24s + var(--c) * .05s) infinite both; }
+@keyframes bxIn { 0% { opacity: 0; transform: scaleX(.2); } 3%, 55% { opacity: 1; transform: none; } 56%, 100% { opacity: 0; transform: none; } }
+/* 4번(12-01 개선): 기록은 위에 그대로 남고, 수업 줄은 담당 트레이너가 바뀌는 지점에서도 끊기지 않고 이어진다 */
+.bx-keep { display: flex; align-items: center; gap: 6px; width: 88%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #F5F6F7; }
+.bx-keep small { margin-right: auto; font-size: 10.5px; font-weight: 700; letter-spacing: -.03em; color: var(--mute); white-space: nowrap; }
+.bx-keep span { display: flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
+.bx-keep svg { width: 12px; height: 12px; padding: 1.5px; border-radius: 50%; background: var(--mint); fill: none; stroke: var(--ink); stroke-width: 2.400; stroke-linecap: round; stroke-linejoin: round; }
+.bx-hand { display: flex; align-items: center; justify-content: space-between; width: 80%; }
+.bx-hand b { padding: 6px 11px; border-radius: 8px; background: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: -.03em; color: #fff; }
+.bx-hand b + svg + b { background: #EEF0F3; color: #A0A7B0; }
+.bx-hand svg { width: 26px; height: 13px; fill: none; stroke: #B4BAC2; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
+.bx-row.on .bx-hand b { animation: bxCa 7s .25s infinite both; }
+.bx-row.on .bx-hand b + svg + b { animation: bxCb 7s .25s infinite both; }
+@keyframes bxCa { 0%, 13% { background: var(--ink); color: #fff; } 16%, 100% { background: #EEF0F3; color: #A0A7B0; } }
+@keyframes bxCb { 0%, 13% { background: #EEF0F3; color: #A0A7B0; } 16%, 100% { background: var(--mint); color: var(--ink); } }
+.bx-track { position: relative; display: flex; align-items: center; justify-content: space-between; width: 80%; height: 14px; margin-top: -4px; }
+.bx-track::before, .bx-track u { content: ""; position: absolute; left: 5px; right: 5px; top: 6px; height: 2px; border-radius: 2px; background: #DDE1E6; }
+.bx-track u { background: var(--mint-d); transform: scaleX(0); transform-origin: 0 50%; }
+.bx-track i { position: relative; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: #C9CED5; }
+.bx-row.on .bx-track u { animation: bxTr 7s .25s infinite both; }
+.bx-row.on .bx-track i { animation: bxNd 7s calc(.37s + var(--k) * .3s) infinite both; }
+@keyframes bxTr { 0%, 2% { transform: scaleX(0); } 24%, 100% { transform: scaleX(1); } }
+@keyframes bxNd { 0% { background: #C9CED5; } 2%, 55% { background: var(--mint-d); } 56%, 100% { background: #C9CED5; } }
+@media (min-width: 900px) { .bx-al { padding: 16px 18px; } .bx-al b { font-size: 16px; } .bx-al span { font-size: 14px; } .bx-al em { font-size: 12px; } .bx-same { gap: 12px; width: 84%; } .bx-sc { gap: 7px; padding: 13px 12px 14px; border-radius: 12px; } .bx-sc b { font-size: 13.5px; gap: 7px; } .bx-sc em { width: 22px; height: 22px; font-size: 11.5px; } .bx-sc i { height: 9px; } .bx-sc i.ph { height: 44px; } .bx-keep { padding: 12px 14px; gap: 10px; } .bx-keep small, .bx-keep span { font-size: 13px; } .bx-keep svg { width: 15px; height: 15px; } .bx-hand b { padding: 8px 14px; font-size: 15px; } .bx-hand svg { width: 34px; height: 17px; } .bx-track { height: 18px; } .bx-track i { width: 15px; height: 15px; } .bx-track::before, .bx-track u { top: 8px; } }
 @media (prefers-reduced-motion: reduce) { .bx-rec { display: none; } .bx-row.on .bx-voice .bx-shot { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .bx *, .bx *::before, .bx *::after { transition: none !important; } }
 </style>
 <section class="bx" id="change">
   <div class="hx-wrap">
     <div class="bx-head fade-up">
-      <span class="hx-eyebrow">도입 전과 후</span>
-      <h2>센티프를 도입하면<br>센터 운영이 이렇게 바뀝니다</h2>
+      <span class="hx-eyebrow">센터 운영의 변화</span>
+      <h2>신규 상담부터 재등록까지,<br>센터만의 관리 기준이 세워집니다</h2>
       <div class="bx-sw" role="group" aria-label="도입 전과 후 비교"><button type="button" data-on="0" aria-pressed="true">도입 전</button><button type="button" data-on="1" aria-pressed="false">센티프 도입 후</button></div>
     </div>
     <ol class="bx-list">
         <li class="bx-row" style="--r:-1.2deg;--x:-3px">
           <div class="bx-card">
             <div class="bx-body"><div class="bx-hd"><span class="bx-node">01</span><b class="bx-st">신규 상담</b></div>
-              <div class="bx-tx"><p class="bx-off">매뉴얼 없이 인바디 종이 한 장으로 상담합니다.</p><div class="bx-on" aria-hidden="true"><s>인바디 종이 한 장으로 상담</s><p>상담을 녹음하면, 리포트가 자동으로 완성됩니다.</p></div></div></div>
-            <div class="bx-ui bx-voice"><img class="bx-ph" src="assets/change/b1.webp" alt="상담 테이블 위에 놓인 인바디 결과지 한 장" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c1.webp" alt="상담 리포트 화면: 출석률과 완료 수업, 운동 유형별 비율" width="800" height="600" loading="lazy" decoding="async"><div class="bx-rec" aria-hidden="true"><span class="bx-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg></span><div class="bx-wave"><i style="--d:0;--h:38"></i><i style="--d:4;--h:64"></i><i style="--d:8;--h:90"></i><i style="--d:1;--h:52"></i><i style="--d:5;--h:100"></i><i style="--d:9;--h:70"></i><i style="--d:2;--h:44"></i><i style="--d:6;--h:84"></i><i style="--d:10;--h:58"></i><i style="--d:3;--h:96"></i><i style="--d:7;--h:48"></i><i style="--d:0;--h:76"></i><i style="--d:4;--h:100"></i><i style="--d:8;--h:60"></i><i style="--d:1;--h:40"></i><i style="--d:5;--h:88"></i><i style="--d:9;--h:66"></i><i style="--d:2;--h:94"></i><i style="--d:6;--h:50"></i><i style="--d:10;--h:78"></i><i style="--d:3;--h:42"></i><i style="--d:7;--h:86"></i><i style="--d:0;--h:62"></i><i style="--d:4;--h:98"></i><i style="--d:8;--h:54"></i><i style="--d:1;--h:72"></i><i style="--d:5;--h:46"></i><i style="--d:9;--h:68"></i></div><div class="bx-recl"><span><em></em>상담 녹음 중</span><span>리포트로 정리하는 중</span></div></div></div>
+              <div class="bx-tx"><p class="bx-off">매뉴얼 없이 인바디 종이 한 장으로 상담합니다.</p><div class="bx-on" aria-hidden="true"><s>인바디 종이 한 장으로 상담</s><p>센티프가 상담 녹음을 듣고 회원님께 드릴 제안 리포트를 만들어, 신규 등록률을 높입니다.</p></div></div></div>
+            <div class="bx-ui bx-voice"><img class="bx-ph" src="assets/change/b1.webp" alt="상담 테이블 위에 놓인 인바디 결과지 한 장" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c1.webp" alt="상담 리포트 화면: 출석률과 완료 수업, 운동 유형별 비율" width="800" height="600" loading="lazy" decoding="async"><div class="bx-rec" aria-hidden="true"><span class="bx-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg></span><div class="bx-wave"><i style="--d:0;--h:38"></i><i style="--d:4;--h:64"></i><i style="--d:8;--h:90"></i><i style="--d:1;--h:52"></i><i style="--d:5;--h:100"></i><i style="--d:9;--h:70"></i><i style="--d:2;--h:44"></i><i style="--d:6;--h:84"></i><i style="--d:10;--h:58"></i><i style="--d:3;--h:96"></i><i style="--d:7;--h:48"></i><i style="--d:0;--h:76"></i><i style="--d:4;--h:100"></i><i style="--d:8;--h:60"></i><i style="--d:1;--h:40"></i><i style="--d:5;--h:88"></i><i style="--d:9;--h:66"></i><i style="--d:2;--h:94"></i><i style="--d:6;--h:50"></i><i style="--d:10;--h:78"></i><i style="--d:3;--h:42"></i><i style="--d:7;--h:86"></i><i style="--d:0;--h:62"></i><i style="--d:4;--h:98"></i><i style="--d:8;--h:54"></i><i style="--d:1;--h:72"></i><i style="--d:5;--h:46"></i><i style="--d:9;--h:68"></i></div><div class="bx-recl"><span><em></em>상담 녹음 중</span><span>등록 제안 리포트 만드는 중</span></div></div></div>
           </div>
         </li>
         <li class="bx-row" style="--r:1deg;--x:4px">
           <div class="bx-card">
             <div class="bx-body"><div class="bx-hd"><span class="bx-node">02</span><b class="bx-st">수업 · 회원 관리</b></div>
-              <div class="bx-tx"><p class="bx-off">수업과 회원 관리가 강사 개인에게 달려 있습니다.</p><div class="bx-on" aria-hidden="true"><s>강사 개인에게 의존</s><p>어느 강사가 맡아도 같은 체계로 수업하고 관리합니다.</p></div></div></div>
-            <div class="bx-ui"><img class="bx-ph" src="assets/change/b2.webp" alt="강사 책상에 흩어진 수첩과 휴대폰 메모, 포스트잇" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c2.webp" alt="수업일지 화면: 세트 기록과 수업 사진" width="800" height="600" loading="lazy" decoding="async"></div>
+              <div class="bx-tx"><p class="bx-off">수업과 회원 관리가 트레이너 개인에게 달려 있습니다.</p><div class="bx-on" aria-hidden="true"><s>트레이너 개인에게 의존</s><p>어느 트레이너가 맡아도, 센터의 일관된 시스템으로 수업하고 관리합니다.</p></div></div></div>
+            <div class="bx-ui bx-voice"><img class="bx-ph" src="assets/change/b2.webp" alt="강사 책상에 흩어진 수첩과 휴대폰 메모, 포스트잇" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c2.webp" alt="수업일지 화면: 세트 기록과 수업 사진" width="800" height="600" loading="lazy" decoding="async"><div class="bx-rec bx-s2" aria-hidden="true"><div class="bx-same"><div class="bx-sc" style="--c:0"><b><em>김</em>김서연 코치</b><i></i><i></i><i></i><i class="ph"></i><i class="me"></i></div><div class="bx-sc" style="--c:1"><b><em>박</em>박도현 코치</b><i></i><i></i><i></i><i class="ph"></i><i class="me"></i></div><div class="bx-sc" style="--c:2"><b><em>이</em>이준혁 코치</b><i></i><i></i><i></i><i class="ph"></i><i class="me"></i></div></div><div class="bx-recl"><span>같은 양식으로 수업 기록</span><span>수업일지로 정리하는 중</span></div></div></div>
           </div>
         </li>
         <li class="bx-row" style="--r:-.8deg;--x:-2px">
           <div class="bx-card">
             <div class="bx-body"><div class="bx-hd"><span class="bx-node">03</span><b class="bx-st">재등록</b></div>
-              <div class="bx-tx"><p class="bx-off">회원이 떠난 뒤에야 알게 됩니다.</p><div class="bx-on" aria-hidden="true"><s>떠난 뒤에야 알게 됨</s><p>재등록할 때를 먼저 알려 주고, 그동안의 변화를 리포트로 보여 줍니다.</p></div></div></div>
-            <div class="bx-ui"><img class="bx-ph" src="assets/change/b3.webp" alt="체크가 끊긴 종이 출석부" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c3.webp" alt="관리자 업무 알림 화면: 만료 임박 회원과 재등록 상담 안내" width="800" height="600" loading="lazy" decoding="async"></div>
+              <div class="bx-tx"><p class="bx-off">회원이 떠난 뒤에야 알게 됩니다.</p><div class="bx-on" aria-hidden="true"><s>떠난 뒤에야 알게 됨</s><p>재등록 시기를 먼저 알려 주고, 그동안의 변화를 리포트로 만들어 재등록률을 높입니다.</p></div></div></div>
+            <div class="bx-ui bx-voice"><img class="bx-ph" src="assets/change/b3.webp" alt="체크가 끊긴 종이 출석부" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c3r.webp" alt="상담 리포트 화면: 체성분 변화 추이" width="800" height="600" loading="lazy" decoding="async"><div class="bx-rec bx-s3" aria-hidden="true"><span class="bx-mic"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 20.500a2 2 0 0 0 4 0"/></svg></span><div class="bx-al"><em>만료임박</em><b>한지우 회원 · 개인수업 D-4</b><span>재등록 상담이 필요해요</span></div><div class="bx-recl"><span>재등록 시기를 먼저 알림</span><span>변화 리포트 만드는 중</span></div></div></div>
           </div>
         </li>
         <li class="bx-row" style="--r:2deg;--x:12px;--o:.6">
           <div class="bx-card">
-            <div class="bx-body"><div class="bx-hd"><span class="bx-node">04</span><b class="bx-st">강사 퇴사</b></div>
-              <div class="bx-tx"><p class="bx-off">강사가 나가면 회원도 기록도 함께 사라집니다.</p><div class="bx-on" aria-hidden="true"><s>회원도 기록도 함께 사라짐</s><p>모든 기록이 센터에 남아, 다음 강사가 그대로 이어받습니다.</p></div></div></div>
-            <div class="bx-ui"><img class="bx-ph" src="assets/change/b4.webp" alt="비워진 강사 책상과 빈 파일철" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c4.webp" alt="회원 활동 기록 화면: 식단, 체중, 체형, 개인운동 기록" width="800" height="600" loading="lazy" decoding="async"></div>
+            <div class="bx-body"><div class="bx-hd"><span class="bx-node">04</span><b class="bx-st">트레이너 퇴사</b></div>
+              <div class="bx-tx"><p class="bx-off">트레이너가 나가면 회원도 기록도 함께 사라집니다.</p><div class="bx-on" aria-hidden="true"><s>회원도 기록도 함께 사라짐</s><p>모든 회원 관리 기록이 센터에 남아, 담당 트레이너가 바뀌어도 회원은 그대로 이어서 PT를 받습니다.</p></div></div></div>
+            <div class="bx-ui bx-voice"><img class="bx-ph" src="assets/change/b4.webp" alt="비워진 강사 책상과 빈 파일철" width="800" height="600" loading="lazy" decoding="async"><img class="bx-shot" src="assets/change/c4.webp" alt="회원 활동 기록 화면: 식단, 체중, 체형, 개인운동 기록" width="800" height="600" loading="lazy" decoding="async"><div class="bx-rec bx-s4" aria-hidden="true"><div class="bx-keep"><small>센터에 남는 기록</small><span><svg viewBox="0 0 16 16"><path d="M3.500 8.300l3 3 6-6.500"/></svg>수업일지</span><span><svg viewBox="0 0 16 16"><path d="M3.500 8.300l3 3 6-6.500"/></svg>식단</span><span><svg viewBox="0 0 16 16"><path d="M3.500 8.300l3 3 6-6.500"/></svg>신체 변화</span></div><div class="bx-hand"><b>김서연 코치</b><svg viewBox="0 0 24 12"><path d="M2 6h19M16 1.500L21 6l-5 4.500"/></svg><b>박도현 코치</b></div><div class="bx-track"><u></u><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div><div class="bx-recl"><span>담당 트레이너가 바뀌어도</span><span>기록 그대로 이어서 PT</span></div></div></div>
           </div>
         </li>
     </ol>
   </div>
 </section>
 <script>
-// 6 도입 전과 후: 스크롤에 맞춰 단계별 전환. 카드가 화면 가운데쯤(가운데보다 화면 높이의 ON 만큼 아래)까지 올라오면 도입 후 — 또는 카드의 SEEN(85%)이 화면에 들어오면 바로 도입 후(11-30: 가운데 기준만 쓰면 휴대폰에서 지나가고 나서야 바뀌었다). 거기서 OFF 만큼 더 내려가면 다시 도입 전(간격으로 깜빡임 방지).
+// 6 도입 전과 후: 스크롤에 맞춰 단계별 전환(아래 타이밍 설명 참고).
 // 위 버튼을 누르면 4단계를 한꺼번에 바꾸고, 그 구역이 화면을 벗어날 때까지 스크롤 전환을 쉰다
 (function(){ var sec=document.getElementById('change'); if(!sec) return;
-  var rows=[].slice.call(sec.querySelectorAll('.bx-row')), btns=[].slice.call(sec.querySelectorAll('.bx-sw button')), manual=false, ticking=false, ON=.04, OFF=.1, SEEN=.85;
+  var rows=[].slice.call(sec.querySelectorAll('.bx-row')), btns=[].slice.call(sec.querySelectorAll('.bx-sw button')), manual=false, ticking=false, SEEN=.85, DWELL=900, TOP=.1, OUT=.8;
   function setRow(r,on){ if(r._on===on) return; r._on=on; r.classList.toggle('on',on); r.querySelector('.bx-off').setAttribute('aria-hidden',String(on)); r.querySelector('.bx-on').setAttribute('aria-hidden',String(!on)); }
   function sw(){ var n=rows.filter(function(r){return r._on;}).length, all=n===rows.length; sec.classList.toggle('all-on',all); btns.forEach(function(b){ b.setAttribute('aria-pressed',String((b.dataset.on==='1')===all)); }); }
+  // 11-30 타이밍 수정: 위치만으로 바꾸면 '도입 전'을 보기 전에 넘어가거나(일찍) 지나간 뒤에 바뀐다(늦게).
+  // → 카드가 SEEN(85%) 이상 보이는 채로 DWELL(0.9초) 머물면 그때 바꾼다. 도입 전을 먼저 온전히 보고, 눈앞에서 도입 후로 넘어간다.
+  //   머무는 사이 다시 아래로 내려가면 취소, 빠르게 올려 카드가 화면 위쪽(TOP)을 지나면 기다리지 않고 바로 바꾼다. 카드가 화면 아래(OUT)로 내려가면 도입 전으로 되돌린다.
+  function wait(r){ if(r._t) return; r._t=setTimeout(function(){ r._t=null; if(!manual){ setRow(r,true); sw(); } },DWELL); }
+  function stop(r){ if(r._t){ clearTimeout(r._t); r._t=null; } }
   function update(){ ticking=false; if(manual) return; var vh=window.innerHeight;
-    rows.forEach(function(r){ var b=r.getBoundingClientRect(), on=Math.max(90,(vh-b.height)/2+vh*ON,vh-b.height*SEEN), t=b.top; if(!r._on&&t<on) setRow(r,true); else if(r._on&&t>on+vh*OFF) setRow(r,false); }); sw(); }
-  btns.forEach(function(b){ b.addEventListener('click',function(){ manual=true; var on=b.dataset.on==='1'; rows.forEach(function(r){ setRow(r,on); }); sw(); }); });
+    rows.forEach(function(r){ var b=r.getBoundingClientRect(), vis=(Math.min(b.bottom,vh)-Math.max(b.top,0))/b.height;
+      if(!r._on){ if(b.top<vh*TOP){ stop(r); setRow(r,true); } else if(vis>=SEEN) wait(r); else stop(r); }
+      else if(b.top>vh*OUT) setRow(r,false); }); sw(); }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ manual=true; var on=b.dataset.on==='1'; rows.forEach(function(r){ stop(r); setRow(r,on); }); sw(); }); });
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ rows.forEach(function(r){ setRow(r,true); }); sw(); return; }
   window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
   window.addEventListener('resize',update);

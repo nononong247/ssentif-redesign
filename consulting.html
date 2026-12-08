@@ -195,7 +195,7 @@
 .cs-chosen b { flex: none; font-weight: 700; color: var(--gray-800); }
 .cs-kakao { display: none; align-items: center; justify-content: center; width: 100%; margin-bottom: 20px; padding: 14px; border-radius: 12px; background: #FEE500; color: #191600; font-size: 15px; font-weight: 700; text-decoration: none; }
 .cs-kakao.show { display: flex; }
-@media (min-width: 560px) { .cs-slots { grid-template-columns: repeat(4, 1fr); } .cs-methods { grid-template-columns: 1fr 1fr; } .cs-method { flex-direction: column; align-items: flex-start; } .cs-method .ck, .cs-method .go { position: absolute; right: 14px; top: 14px; } .cs-method { position: relative; } }
+@media (min-width: 560px) { .cs-slots { grid-template-columns: repeat(4, 1fr); } .cs-methods { grid-template-columns: 1fr 1fr; } .cs-method { flex-direction: column; align-items: flex-start; justify-content: flex-start; } .cs-method .ck, .cs-method .go { position: absolute; right: 14px; top: 14px; } .cs-method { position: relative; } }
 
 /* 스팸 봇 함정 칸 — 사람에게는 보이지 않고, 폼을 자동으로 채우는 봇만 값을 넣음 */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -636,12 +636,12 @@
             <div class="cs-methods" role="radiogroup" aria-label="상담 방식">
               <button type="button" class="cs-method" data-method="전화" role="radio" aria-checked="false">
                 <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.4a11 11 0 0 0 6.4 6.4l1.4-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.500 16.500 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200z"/></svg></i>
-                <div><b>전화 상담</b><span>고르신 시간에 전화드려요</span></div>
+                <div><b>전화 상담</b><span>더 자세한 안내를 받을 수 있어요</span></div>
                 <i class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.300l2.300 2.300 4.700-5"/></svg></i>
               </button>
               <a class="cs-method cs-link" href="https://pf.kakao.com/_ZvPbG/chat" target="_blank" rel="noopener">
                 <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.700 0 8.500 3 8.500 6.800s-3.800 6.800-8.500 6.800c-.8 0-1.600-.1-2.300-.3L5.500 19.500l.8-3.400C4.600 14.900 3.500 13 3.500 10.800 3.500 7 7.300 4 12 4z"/></svg></i>
-                <div><b>채팅 상담</b><span>카카오톡으로 바로 연결돼요</span></div>
+                <div><b>채팅 상담</b></div>
                 <i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.500h6.500V10M12.500 3.500L4 12"/></svg></i>
               </a>
             </div>

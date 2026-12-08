@@ -139,6 +139,61 @@
 .form-error-msg { font-size: 12px; color: #E53E3E; margin-top: 5px; display: none; }
 .form-error-msg.show { display: block; }
 
+/* 상담 방식 → 통화 가능 시간 → 정보 입력 (12-08) */
+.cs-steps { display: flex; gap: 6px; margin-bottom: 22px; }
+.cs-steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--gray-200); transition: background .25s; }
+.cs-steps i.on { background: var(--accent-dark); }
+.cs-steps.two i:nth-child(2) { display: none; }
+.cs-pane[hidden] { display: none; }
+.cs-pane { animation: csIn .28s ease both; }
+@keyframes csIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.cs-q { font-size: 16px; font-weight: 700; color: var(--gray-800); letter-spacing: -.02em; margin-bottom: 4px; }
+.cs-hint { font-size: 13px; color: var(--gray-500); margin-bottom: 14px; }
+.cs-methods { display: grid; gap: 10px; }
+.cs-method { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--white); font-family: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.cs-method:hover { border-color: var(--gray-300); }
+.cs-method.on { border-color: var(--accent-dark); background: var(--accent-light); }
+.cs-method .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--gray-100); color: var(--gray-600); }
+.cs-method.on .ic { background: var(--white); color: var(--accent-dark); }
+.cs-method .ic svg { width: 22px; height: 22px; }
+.cs-method b { display: block; font-size: 15.5px; font-weight: 700; color: var(--gray-800); }
+.cs-method span { display: block; margin-top: 2px; font-size: 13px; color: var(--gray-500); }
+.cs-method .ck { flex: none; margin-left: auto; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--gray-300); display: grid; place-items: center; }
+.cs-method.on .ck { border-color: var(--accent-dark); background: var(--accent-dark); }
+.cs-method .ck svg { width: 12px; height: 12px; opacity: 0; }
+.cs-method.on .ck svg { opacity: 1; }
+.cs-picks { display: grid; gap: 6px; margin-bottom: 16px; }
+.cs-pick { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 6px 0 12px; border-radius: 10px; border: 1.5px dashed var(--gray-200); font-size: 14px; color: var(--gray-400); }
+.cs-pick em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--gray-100); color: var(--gray-500); }
+.cs-pick.on { border-style: solid; border-color: #BDE9DB; background: var(--accent-light); color: var(--gray-800); font-weight: 600; }
+.cs-pick.on em { background: var(--accent-dark); color: var(--white); }
+.cs-pick button { margin-left: auto; width: 32px; height: 32px; border: 0; background: none; color: var(--gray-500); font-size: 18px; line-height: 1; cursor: pointer; border-radius: 8px; }
+.cs-pick:not(.on) button { display: none; }
+.cs-days { display: flex; gap: 6px; overflow-x: auto; margin: 0 -4px 12px; padding: 2px 4px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.cs-days::-webkit-scrollbar { display: none; }
+.cs-day { position: relative; flex: none; width: 52px; padding: 8px 0 9px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--white); font-family: inherit; text-align: center; cursor: pointer; }
+.cs-day small { display: block; font-size: 11.5px; color: var(--gray-500); }
+.cs-day b { display: block; margin-top: 2px; font-size: 16px; font-weight: 700; color: var(--gray-800); }
+.cs-day.on { border-color: var(--gray-800); background: var(--gray-800); }
+.cs-day.on small, .cs-day.on b { color: var(--white); }
+.cs-day.has::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent-dark); }
+.cs-daylabel { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 8px; }
+.cs-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cs-slot { position: relative; height: 42px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--white); font-family: inherit; font-size: 13.5px; font-weight: 500; color: var(--gray-700); cursor: pointer; transition: border-color .12s, background .12s; }
+.cs-slot:hover { border-color: var(--gray-300); }
+.cs-slot:disabled { color: var(--gray-300); background: var(--gray-50); cursor: not-allowed; }
+.cs-slot.on { border-color: var(--accent-dark); background: var(--accent-light); color: #0B7F60; font-weight: 700; }
+.cs-slot.on::before { content: attr(data-rank); position: absolute; left: -1.5px; top: -1.5px; padding: 2px 6px; border-radius: 10px 0 8px 0; background: var(--accent-dark); color: var(--white); font-size: 10.5px; font-weight: 700; }
+.cs-nav { display: flex; gap: 8px; margin-top: 22px; }
+.cs-nav .form-submit { margin-top: 0; }
+.cs-back { flex: none; padding: 0 18px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--white); font-family: inherit; font-size: 15px; font-weight: 600; color: var(--gray-600); cursor: pointer; }
+.cs-back[hidden] { display: none; }
+.cs-chosen { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; padding: 12px 14px; border-radius: 12px; background: var(--gray-50); font-size: 13.5px; color: var(--gray-700); line-height: 1.55; }
+.cs-chosen b { flex: none; font-weight: 700; color: var(--gray-800); }
+.cs-kakao { display: none; align-items: center; justify-content: center; width: 100%; margin-bottom: 20px; padding: 14px; border-radius: 12px; background: #FEE500; color: #191600; font-size: 15px; font-weight: 700; text-decoration: none; }
+.cs-kakao.show { display: flex; }
+@media (min-width: 560px) { .cs-slots { grid-template-columns: repeat(4, 1fr); } .cs-methods { grid-template-columns: 1fr 1fr; } .cs-method { flex-direction: column; align-items: flex-start; } .cs-method .ck { position: absolute; right: 14px; top: 14px; } .cs-method { position: relative; } }
+
 /* 스팸 봇 함정 칸 — 사람에게는 보이지 않고, 폼을 자동으로 채우는 봇만 값을 넣음 */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -566,9 +621,44 @@
       <!-- Right: Form -->
       <div class="form-card fade-up" id="consultFormCard">
         <h3>도입 상담 신청</h3>
-        <p class="sub">우리 센터에도 적용 가능한지 담당자가 영업일 24시간 이내로 전화드려요.</p>
+        <p class="sub">신청을 남겨주시면 담당자가 연락드려 시연 시간을 잡아드려요.<br>대표님 센터 운영 방식에 맞춰 필요한 화면만 보여드릴게요.</p>
 
         <form id="consultForm" novalidate>
+          <div class="cs-steps" id="csSteps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+          <!-- 1. 상담 방식 -->
+          <div class="cs-pane" data-pane="method">
+            <p class="cs-q">어떤 방식으로 상담받으시겠어요?</p>
+            <p class="cs-hint">편한 방식을 골라주세요.</p>
+            <div class="cs-methods" role="radiogroup" aria-label="상담 방식">
+              <button type="button" class="cs-method" data-method="전화" role="radio" aria-checked="false">
+                <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.4a11 11 0 0 0 6.4 6.4l1.4-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.500 16.500 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200z"/></svg></i>
+                <div><b>전화 상담</b><span>고르신 시간에 전화드려요</span></div>
+                <i class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.300l2.300 2.300 4.700-5"/></svg></i>
+              </button>
+              <button type="button" class="cs-method" data-method="채팅" role="radio" aria-checked="false">
+                <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.700 0 8.500 3 8.500 6.800s-3.800 6.800-8.500 6.800c-.8 0-1.600-.1-2.300-.3L5.500 19.500l.8-3.400C4.600 14.900 3.500 13 3.500 10.800 3.500 7 7.300 4 12 4z"/></svg></i>
+                <div><b>채팅 상담</b><span>카카오톡 채널로 대화해요</span></div>
+                <i class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.300l2.300 2.300 4.700-5"/></svg></i>
+              </button>
+            </div>
+            <p class="form-error-msg" id="err-method">상담 방식을 골라주세요.</p>
+          </div>
+
+          <!-- 2. 통화 가능 시간(전화일 때만) -->
+          <div class="cs-pane" data-pane="time" hidden>
+            <p class="cs-q">통화 가능한 시간을 골라주세요</p>
+            <p class="cs-hint">편한 순서대로 시간을 누르면 1·2·3순위로 담겨요. (1개 이상, 최대 3개)</p>
+            <div class="cs-picks" id="csPicks"></div>
+            <div class="cs-days" id="csDays"></div>
+            <p class="cs-daylabel" id="csDayLabel"></p>
+            <div class="cs-slots" id="csSlots"></div>
+            <p class="form-error-msg" id="err-time">통화 가능한 시간을 1개 이상 골라주세요.</p>
+          </div>
+
+          <!-- 3. 정보 입력 -->
+          <div class="cs-pane" data-pane="info" hidden>
+          <div class="cs-chosen" id="csChosen"></div>
           <div class="form-group">
             <label class="form-label" for="f-name">이름 *</label>
             <input class="form-input" id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name" maxlength="30">
@@ -583,7 +673,7 @@
 
           <div class="form-group">
             <label class="form-label" for="f-message">문의 내용 <span style="font-weight:400;color:#8a8a8d">(선택)</span></label>
-            <textarea class="form-textarea" id="f-message" name="message" maxlength="2000" placeholder="궁금한 점이나 현재 운영 방식, 고민을 자유롭게 적어주세요."></textarea>
+            <textarea class="form-textarea" id="f-message" name="message" maxlength="1800" placeholder="궁금한 점이나 현재 운영 방식, 고민을 자유롭게 적어주세요."></textarea>
           </div>
 
           <div class="hp-field" aria-hidden="true">
@@ -591,7 +681,12 @@
             <input id="f-homepage" name="homepage_url" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <button type="submit" class="form-submit" id="consultSubmitBtn">상담 신청하기 →</button>
+          </div>
+
+          <div class="cs-nav">
+            <button type="button" class="cs-back" id="csBack" hidden>이전</button>
+            <button type="submit" class="form-submit" id="consultSubmitBtn">다음</button>
+          </div>
         </form>
 
         <!-- 성공 화면 -->
@@ -600,11 +695,21 @@
           <div class="success-top">
             <div class="success-icon">✅</div>
             <h4 id="successHeading">신청이 완료됐습니다!</h4>
-            <p>영업일 24시간 이내로 담당자가<br>입력하신 연락처로 직접 연락드릴게요.</p>
+            <p id="successDesc">영업일 24시간 이내로 담당자가<br>입력하신 연락처로 직접 연락드릴게요.</p>
           </div>
+
+          <a class="cs-kakao" id="csKakao" href="https://pf.kakao.com/_ZvPbG/chat" target="_blank" rel="noopener">카카오톡 채널에서 채팅 시작하기</a>
 
           <!-- 신청 요약 -->
           <div class="success-summary">
+            <div class="summary-row">
+              <span class="label">상담 방식</span>
+              <span class="value" id="s-method">—</span>
+            </div>
+            <div class="summary-row" id="s-time-row">
+              <span class="label">통화 가능 시간</span>
+              <span class="value" id="s-time" style="white-space:pre;word-break:keep-all">—</span>
+            </div>
             <div class="summary-row">
               <span class="label">이름</span>
               <span class="value" id="s-name">—</span>
@@ -625,7 +730,7 @@
               <div class="step-num">1</div>
               <div class="step-body">
                 <div class="step-title">담당자 연락</div>
-                <div class="step-desc">영업일 24시간 이내 입력하신 연락처로 연락드려요.</div>
+                <div class="step-desc" id="s-step1">영업일 24시간 이내 입력하신 연락처로 연락드려요.</div>
               </div>
             </div>
             <div class="success-step">
@@ -756,6 +861,69 @@ function formatPhone(v) {
   return d.slice(0, 3) + '-' + d.slice(3, -4) + '-' + d.slice(-4);                     // 010-1234-5678 / 031-123-4567
 }
 
+// ── 단계: 상담 방식 → (전화면) 통화 가능 시간 → 정보 입력 ──
+// [임시값] 통화 가능 시간대: 평일 10:00~18:30 시작, 30분 단위, 오늘부터 영업일 10일. 운영 시간이 정해지면 아래 네 값만 바꾸면 된다.
+const CALL_START = 10 * 60, CALL_END = 18 * 60 + 30, CALL_STEP = 30, CALL_DAYS = 10;
+const CALL_LEAD_MIN = 120;           // 오늘은 지금부터 2시간 뒤 시간부터 고를 수 있음(12-08 대표)
+const WD = ['일','월','화','수','목','금','토'];
+let csMethod = '', csStep = 'method', csDay = '', csPicks = [];   // csPicks = [{d:'2026-12-09', t:600}] 순위 순
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const dayKey = dt => dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+function timeLabel(t) { const h = Math.floor(t / 60), m = t % 60; return (h < 12 ? '오전 ' : '오후 ') + pad(h > 12 ? h - 12 : h) + ':' + pad(m); }
+function pickLabel(p) { const [y, mo, d] = p.d.split('-').map(Number); return mo + '/' + d + '(' + WD[new Date(y, mo - 1, d).getDay()] + ') ' + timeLabel(p.t); }
+function slotOpen(key, t) { const now = new Date(); return key !== dayKey(now) || t >= now.getHours() * 60 + now.getMinutes() + CALL_LEAD_MIN; }
+function callDays() {
+  const out = [], dt = new Date(); dt.setHours(0, 0, 0, 0);
+  while (out.length < CALL_DAYS) {
+    const wd = dt.getDay(), key = dayKey(dt);
+    if (wd !== 0 && wd !== 6 && slotOpen(key, CALL_END)) out.push({ key, wd, date: dt.getDate(), month: dt.getMonth() + 1, today: key === dayKey(new Date()) });
+    dt.setDate(dt.getDate() + 1);
+  }
+  return out;
+}
+function renderTime() {
+  const days = callDays(); if (!days.some(d => d.key === csDay)) csDay = days[0].key;
+  $('csPicks').innerHTML = [0, 1, 2].map(i => { const p = csPicks[i];
+    return '<div class="cs-pick' + (p ? ' on' : '') + '"><em>' + (i + 1) + '순위</em>' + (p ? pickLabel(p) : (i === 0 ? '아래에서 시간을 골라주세요' : '선택 사항')) + '<button type="button" data-rm="' + i + '" aria-label="' + (i + 1) + '순위 지우기">×</button></div>'; }).join('');
+  $('csDays').innerHTML = days.map(d => '<button type="button" class="cs-day' + (d.key === csDay ? ' on' : '') + (csPicks.some(p => p.d === d.key) ? ' has' : '') + '" data-day="' + d.key + '"><small>' + (d.today ? '오늘' : WD[d.wd]) + '</small><b>' + d.date + '</b></button>').join('');
+  const cur = days.find(d => d.key === csDay); $('csDayLabel').textContent = cur.month + '월 ' + cur.date + '일 ' + WD[cur.wd] + '요일';
+  let h = '';
+  for (let t = CALL_START; t <= CALL_END; t += CALL_STEP) { const rank = csPicks.findIndex(p => p.d === csDay && p.t === t);
+    h += '<button type="button" class="cs-slot' + (rank >= 0 ? ' on' : '') + '" data-t="' + t + '"' + (rank >= 0 ? ' data-rank="' + (rank + 1) + '순위"' : '') + (slotOpen(csDay, t) ? '' : ' disabled') + '>' + timeLabel(t) + '</button>'; }
+  $('csSlots').innerHTML = h;
+}
+function goStep(step) {
+  csStep = step; clearErrors();
+  document.querySelectorAll('.cs-pane').forEach(el => { el.hidden = el.dataset.pane !== step; });
+  const order = csMethod === '채팅' ? ['method', 'info'] : ['method', 'time', 'info'], idx = order.indexOf(step);
+  $('csSteps').classList.toggle('two', csMethod === '채팅');
+  const bars = [...$('csSteps').children]; (csMethod === '채팅' ? [bars[0], bars[2]] : bars).forEach((b, i) => b.classList.toggle('on', i <= idx));
+  $('csBack').hidden = step === 'method';
+  submitBtn.textContent = step === 'info' ? '상담 신청하기 →' : '다음';
+  if (step === 'time') renderTime();
+  if (step === 'info') $('csChosen').innerHTML = csMethod === '전화'
+    ? '<b>전화 상담</b><span>' + csPicks.map((p, i) => (i + 1) + '순위 ' + pickLabel(p)).join('<br>') + '</span>'
+    : '<b>채팅 상담</b><span>신청 후 카카오톡 채널에서 대화를 시작해요.</span>';
+}
+document.querySelectorAll('.cs-method').forEach(btn => btn.addEventListener('click', () => {
+  csMethod = btn.dataset.method;
+  document.querySelectorAll('.cs-method').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-checked', b === btn); });
+  setTimeout(() => goStep(csMethod === '전화' ? 'time' : 'info'), 180);
+}));
+$('csDays').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) { csDay = b.dataset.day; renderTime(); } });
+$('csSlots').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b || b.disabled) return;
+  const t = +b.dataset.t, i = csPicks.findIndex(p => p.d === csDay && p.t === t), err = $('err-time');
+  err.classList.remove('show');
+  if (i >= 0) csPicks.splice(i, 1);
+  else if (csPicks.length >= 3) { err.textContent = '최대 3개까지 고를 수 있어요. 바꾸려면 고른 시간을 먼저 지워주세요.'; err.classList.add('show'); return; }
+  else csPicks.push({ d: csDay, t });
+  renderTime();
+});
+$('csPicks').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { csPicks.splice(+b.dataset.rm, 1); renderTime(); } });
+$('csBack').addEventListener('click', () => goStep(csStep === 'info' && csMethod === '전화' ? 'time' : 'method'));
+
 function clearErrors() {
   document.querySelectorAll('.form-input.error, .form-select.error, .form-textarea.error').forEach(el => el.classList.remove('error'));
   document.querySelectorAll('.form-error-msg.show').forEach(el => el.classList.remove('show'));
@@ -787,7 +955,9 @@ function validate() {
 
 function resetForm() {
   consultForm.reset();
-  clearErrors();
+  csMethod = ''; csPicks = []; csDay = '';
+  document.querySelectorAll('.cs-method').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); });
+  goStep('method');
   document.getElementById('formSuccess').classList.remove('show');
   document.getElementById('consultFormCard').classList.remove('submitted');
   consultForm.style.display = '';
@@ -797,6 +967,16 @@ function resetForm() {
 
 consultForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (csStep === 'method') {
+    if (!csMethod) { $('err-method').classList.add('show'); return; }
+    goStep(csMethod === '전화' ? 'time' : 'info'); return;
+  }
+  if (csStep === 'time') {
+    // 고르는 사이 지나가 버린 오늘 시간은 뺀다
+    csPicks = csPicks.filter(p => slotOpen(p.d, p.t));
+    if (!csPicks.length) { renderTime(); $('err-time').textContent = '통화 가능한 시간을 1개 이상 골라주세요.'; $('err-time').classList.add('show'); return; }
+    goStep('info'); return;
+  }
   if (!validate()) return;
 
   submitBtn.disabled = true;
@@ -811,8 +991,12 @@ consultForm.addEventListener('submit', async (e) => {
     email:       null,
     center_name: '미입력',
     center_size: null,
-    message:     document.getElementById('f-message').value.trim() || null,
+    message:     null,
   };
+  // 상담 방식·통화 가능 시간은 문의 내용 맨 위에 적어 저장한다(DB 칸·슬랙 알림을 건드리지 않고 그대로 전달되게).
+  const userMsg  = document.getElementById('f-message').value.trim();
+  const timeText = csPicks.map((p, i) => (i + 1) + '순위 ' + pickLabel(p)).join('\n');
+  payload.message = ['[상담 방식] ' + csMethod + (csMethod === '전화' ? '\n[통화 가능 시간]\n' + timeText : ''), userMsg].filter(Boolean).join('\n\n');
 
   // 함정 칸이 채워졌거나 너무 빨리 제출되면 봇 — 저장하지 않고 완료 화면만 보여줌(재시도 방지)
   const isBot = document.getElementById('f-homepage').value !== ''
@@ -829,7 +1013,14 @@ consultForm.addEventListener('submit', async (e) => {
     document.getElementById('successHeading').textContent = `${name}님, 신청이 완료됐습니다!`;
     document.getElementById('s-name').textContent = payload.name;
     document.getElementById('s-phone').textContent = payload.phone;
-    document.getElementById('s-message').textContent = payload.message || '없음';
+    document.getElementById('s-message').textContent = userMsg || '없음';
+    const isCall = csMethod === '전화';
+    $('s-method').textContent = isCall ? '전화 상담' : '채팅 상담';
+    $('s-time-row').style.display = isCall ? '' : 'none';
+    $('s-time').textContent = timeText;
+    $('csKakao').classList.toggle('show', !isCall);
+    $('successDesc').innerHTML = isCall ? '고르신 시간에 맞춰 담당자가<br>입력하신 연락처로 전화드릴게요.' : '아래 버튼을 눌러 카카오톡 채널에서<br>바로 대화를 시작해 주세요.';
+    $('s-step1').textContent = isCall ? '고르신 시간에 맞춰 입력하신 연락처로 전화드려요.' : '카카오톡 채널 채팅으로 담당자가 답해드려요.';
 
     consultForm.style.display = 'none';
     document.querySelector('#consultFormCard h3').style.display = 'none';
@@ -842,7 +1033,9 @@ consultForm.addEventListener('submit', async (e) => {
     alert('신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
     submitBtn.disabled = false;
     submitBtn.textContent = '상담 신청하기 →';
+    return;
   }
+  submitBtn.disabled = false;
 });
 
 // fade-up + 프로세스 스텝 공통 IntersectionObserver

@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://www.ssentif.kr/og-image.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="SSENTIF">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <style>
 /* ── 가이드 헤더 ── */
 .guide-hero {
@@ -206,6 +206,23 @@
 .g-faq dt:first-child { margin-top: 0; }
 .g-faq dd { margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: var(--gray-700); }
 </style>
+<style id="nav-dd-css">
+/* 상단 메뉴 «제품» 하위 메뉴 (새 홈과 같은 구성) */
+.nav-dd{position:relative;display:flex}
+.nav .nav-inner{position:relative;z-index:2}   /* 하위 메뉴가 공지 띠 위로 펼쳐지게 */
+.nav-links .nav-dd>a{display:flex;align-items:center;gap:4px}
+.nav-dd>a svg{width:12px;height:12px;opacity:.6;transition:transform .2s}
+.nav-dd:hover>a svg,.nav-dd:focus-within>a svg{transform:rotate(180deg)}
+.nav-dd-s{position:absolute;left:-8px;top:100%;z-index:5;display:grid;gap:2px;width:296px;padding:8px;margin-top:14px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--border),0 28px 48px -24px rgba(13,15,18,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.nav-dd-s::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px}
+.nav-dd:hover .nav-dd-s,.nav-dd:focus-within .nav-dd-s{opacity:1;visibility:visible;transform:none}
+.nav-links .nav-dd-s a{display:block;padding:12px 14px;border-radius:12px;white-space:normal;background:none}
+.nav-links .nav-dd-s a:hover{background:var(--gray-100)}
+.nav-dd-s b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--black)}
+.nav-dd-s small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height:1.45;color:var(--gray-500)}
+.nav-mobile-menu a.nav-sub{position:relative;padding:9px 16px 9px 34px;font-size:14.5px}
+.nav-mobile-menu a.nav-sub::before{content:"";position:absolute;left:18px;top:50%;width:6px;height:2px;border-radius:2px;background:var(--gray-400)}
+</style>
 </head>
 <body>
 
@@ -213,7 +230,7 @@
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="SSENTIF 홈"><img src="/assets/brand/ssentif-logo-black.png" alt="SSENTIF" width="127" height="15"></a>
     <div class="nav-links">
-      <a href="product">제품</a>
+      <div class="nav-dd"><a href="product-ai" aria-haspopup="true">제품<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a><div class="nav-dd-s"><a href="product-ai"><b>AI 자동화</b><small>센티가 먼저 챙기고 대신 일합니다</small></a><a href="product-admin"><b>관리자가 보는 화면</b><small>센터 현황과 강사별 성과를 봅니다</small></a><a href="product-trainer"><b>강사가 보는 화면</b><small>수업일지를 쓰고 회원에게 전합니다</small></a></div></div>
       <a href="/#cases">고객 사례</a>
       <a href="consulting">도입 절차</a>
       <a href="lab" class="active">운영지원실</a>
@@ -227,46 +244,11 @@
     </button>
   </div>
 
-  <!-- 공지 띠 — 센티프 2.0 출시 안내 -->
-  <div class="notice-bar" id="noticeBar2">
-    <div class="notice-inner">
-      <a class="notice-link" href="notice-2.0">
-        <span class="notice-tag">공지</span>
-        <span class="notice-text"><b>센티프 2.0 출시 안내</b> — 1.0 데이터 가져오는 방법</span>
-        <span class="notice-go">
-          <span>자세히 보기</span>
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M4.5 2.5 8.5 6.5l-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
-      <button class="notice-close" aria-label="닫기">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-  </div>
 
   </div>
-  <script>
-  /* 안내·공지 띠 닫기 — 이 화면에서만 숨긴다. 다른 페이지로 가면 다시 보인다. */
-  (function () {
-    function sync() {
-      var n = document.querySelectorAll('.notice-bar:not([hidden])').length;
-      var u = window.matchMedia('(max-width: 700px)').matches ? 48 : 52;
-      document.body.style.setProperty('--notice-h', (n * u) + 'px');
-    }
-    document.querySelectorAll('.notice-close').forEach(function (b) {
-      b.addEventListener('click', function () {
-        b.closest('.notice-bar').hidden = true;
-        sync();
-      });
-    });
-    window.addEventListener('resize', function () {
-      if (document.body.style.getPropertyValue('--notice-h')) sync();
-    });
-  })();
-  </script>
 </nav>
 <div class="nav-mobile-menu" id="navMobileMenu">
-  <a href="product">제품</a>
+  <a href="product-ai">제품</a><a class="nav-sub" href="product-ai">AI 자동화</a><a class="nav-sub" href="product-admin">관리자가 보는 화면</a><a class="nav-sub" href="product-trainer">강사가 보는 화면</a>
   <a href="/#cases">고객 사례</a>
   <a href="consulting">도입 절차</a>
   <a href="lab">운영지원실</a>
@@ -889,8 +871,8 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <div class="footer-brand"><div class="logo"><img src="/assets/brand/ssentif-logo-black.png" alt="SSENTIF" width="153" height="18" loading="lazy"></div><p>피트니스 센터를 위한<br>AI 운영 워크스페이스</p></div>
-    <div class="footer-col"><h5>제품</h5><ul><li><a href="product">주요 기능</a></li></ul></div>
+    <div class="footer-brand"><div class="logo"><img src="/assets/brand/ssentif-logo-black.png" alt="SSENTIF" width="153" height="18" loading="lazy"></div><p>피트니스 센터 운영을 위한<br>AI 에이전트</p></div>
+    <div class="footer-col"><h5>제품</h5><ul><li><a href="product-ai">AI 자동화</a></li><li><a href="product-admin">관리자가 보는 화면</a></li><li><a href="product-trainer">강사가 보는 화면</a></li></ul></div>
     <div class="footer-col"><h5>회사</h5><ul><li><a href="/#cases">고객 사례</a></li><li><a href="consulting">도입 절차</a></li><li><a href="lab">운영지원실</a></li></ul></div>
     <div class="footer-col"><h5>지원</h5><ul><li><a href="guide">사용 가이드</a></li><li><a href="terms" target="_blank" rel="noopener">이용약관</a></li><li><a href="privacy" target="_blank" rel="noopener">개인정보처리방침</a></li><li><a href="marketing-consent" target="_blank" rel="noopener">마케팅 수신 동의</a></li></ul></div>
   </div>

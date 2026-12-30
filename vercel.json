@@ -43,6 +43,11 @@
       "source": "/guide-migration",
       "destination": "/notice-2.0",
       "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/product-ai",
+      "permanent": true
     }
   ],
   "functions": {

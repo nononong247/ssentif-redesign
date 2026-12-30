@@ -7,8 +7,20 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.ssentif.kr/product</loc>
-    <lastmod>2026-07-13</lastmod>
+    <loc>https://www.ssentif.kr/product-ai</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ssentif.kr/product-admin</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ssentif.kr/product-trainer</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -31,6 +31,13 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
         fs = super().translate_path(path)
         if not os.path.exists(fs) and os.path.exists(fs + '.html'):
             return fs + '.html'
+        # 라이브에서는 /lab · /article · /sitemap.xml 을 api/ssr.js 가 채워서 내보낸다.
+        # 로컬에는 그 기능이 없으니 틀 파일을 그대로 준다(화면은 브라우저 스크립트가 그린다).
+        if not os.path.exists(fs):
+            if os.path.exists(fs + '.tpl.html'):
+                return fs + '.tpl.html'
+            if fs.endswith('sitemap.xml'):
+                return fs[:-len('sitemap.xml')] + 'sitemap.static.xml'
         return fs
 
     def log_message(self, fmt, *args):

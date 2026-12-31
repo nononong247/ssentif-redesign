@@ -36,6 +36,24 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/(article|lab)\\.tpl(\\.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.static.xml",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -48,11 +66,49 @@
       "source": "/product",
       "destination": "/product-ai",
       "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "destination": "/article",
+      "permanent": true
+    },
+    {
+      "source": "/lab.html",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/cases",
+      "destination": "/#cases",
+      "permanent": true
+    },
+    {
+      "source": "/cases.html",
+      "destination": "/#cases",
+      "permanent": true
     }
   ],
   "functions": {
     "api/review.js": {
       "maxDuration": 30
+    },
+    "api/ssr.js": {
+      "maxDuration": 10,
+      "includeFiles": "{article.tpl.html,lab.tpl.html,sitemap.static.xml,md.js,supabase-client.js}"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/article",
+      "destination": "/api/ssr?p=article"
+    },
+    {
+      "source": "/lab",
+      "destination": "/api/ssr?p=lab"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/ssr?p=sitemap"
+    }
+  ]
 }
